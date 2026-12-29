@@ -123,6 +123,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .lab-btn:hover { border-color: #475569; }
     .lab-btn.on { background: #1e3a8a; border-color: #3b82f6; color: #fff; }
@@ -306,13 +308,13 @@
       font-weight: 600;
     }
     .chk-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 5px;
     }
     .chk-badge {
       font-size: 11px;
-      padding: 2px 6px;
+      padding: 3px 7px;
       border-radius: 5px;
       white-space: nowrap;
       font-weight: 500;
@@ -332,8 +334,8 @@
       max-width: 1440px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 220px minmax(0, 1fr) 228px;
-      gap: 18px;
+      grid-template-columns: 204px minmax(0, 1fr) 210px;
+      gap: 14px;
       align-items: start;
     }
     .final-canvas.hide-anno {
@@ -445,7 +447,7 @@
     .portal-body {
       flex: 1;
       display: grid;
-      grid-template-columns: 156px minmax(0, 1fr);
+      grid-template-columns: 142px minmax(0, 1fr);
       min-height: 628px;
     }
     @media (max-width: 760px) {
@@ -488,7 +490,7 @@
       padding: 0 6px;
     }
     .portal-main {
-      padding: 18px 22px 26px;
+      padding: 16px 18px 24px;
       overflow-x: hidden;
       background: #ffffff;
     }
@@ -507,7 +509,7 @@
       border: 1px solid var(--qn-blue);
       color: #fff;
       height: 34px;
-      padding: 0 15px;
+      padding: 0 14px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: 500;
@@ -515,6 +517,8 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: filter 0.15s;
     }
     .qn-primary-btn:hover { filter: brightness(0.94); }
@@ -523,13 +527,15 @@
       border: 1px solid #dcdfe6;
       color: #374151;
       height: 34px;
-      padding: 0 14px;
+      padding: 0 13px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: 500;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .qn-ghost-btn:hover { border-color: var(--qn-blue); color: var(--qn-blue); background: #f8fafc; }
 
@@ -571,10 +577,36 @@
     }
     .case-preview svg { width: 100%; height: auto; display: block; }
     .case-body {
-      padding: 12px 14px 12px;
+      padding: 11px 14px 12px;
       display: flex;
       flex-direction: column;
       flex: 1;
+    }
+    .case-ind-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .case-ind-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 4px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+    .case-ref-hint {
+      font-size: 11px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .case-title { font-size: 14.5px; font-weight: 600; color: #111827; margin: 0 0 5px; }
     .case-desc { font-size: 12.5px; color: #6b7280; line-height: 1.5; margin: 0 0 11px; }
@@ -583,16 +615,27 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
     .case-meta {
       background: #f3f4f6;
       color: #6b7280;
-      font-size: 11.5px;
-      padding: 2px 7px;
+      font-size: 11px;
+      padding: 2px 6px;
       border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
-    .case-link { color: #2563eb; font-size: 12.5px; font-weight: 500; }
+    .case-meta.prime {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #dbeafe;
+      font-weight: 600;
+    }
+    .case-link { color: #2563eb; font-size: 12px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
 
     /* 3 步向导样式 */
     .wiz-wrap { max-width: 720px; display: flex; flex-direction: column; gap: 16px; }
@@ -638,12 +681,20 @@
     .f-label .req { color: #ef4444; margin-left: 2px; }
     .f-input, .f-textarea, .f-select {
       width: 100%;
+      min-width: 0;
       border: 1px solid #dcdfe6;
       border-radius: 7px;
       padding: 7px 10px;
       font-size: 12.8px;
       color: #111827;
       background: #fff;
+    }
+    .f-select {
+      height: 36px;
+      padding-right: 28px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .f-textarea { resize: vertical; line-height: 1.55; }
     .readonly-bar {
@@ -770,8 +821,8 @@
     }
     .ws-grid {
       display: grid;
-      grid-template-columns: 1fr 1.18fr;
-      gap: 14px;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.24fr);
+      gap: 12px;
       min-height: 510px;
     }
     @media (max-width: 860px) {
@@ -832,6 +883,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      cursor: pointer;
+      max-width: 100%;
     }
     .deliver-pill.active { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
     .chat-input-row {
@@ -860,7 +913,65 @@
       gap: 8px;
       font-size: 12px;
     }
-    .preview-stage { flex: 1; padding: 14px; overflow-y: auto; }
+    .preview-bar > span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .preview-stage { flex: 1; padding: 12px; overflow-y: auto; overflow-x: auto; }
+    .compact-table th, .compact-table td {
+      padding: 7px 8px;
+      font-size: 11.5px;
+    }
+    .code-head-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .lang-tabs {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-tab {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    .lang-tab.active {
+      background: #fff;
+      color: #1d4ed8;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .code-wrap {
+      position: relative;
+      margin-top: 6px;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      border-radius: 5px;
+      padding: 3px 9px;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: #334155; color: #fff; }
 
     /* 弹窗与灯箱 */
     .modal-mask {
@@ -877,8 +988,11 @@
     .modal-card {
       background: #fff;
       border-radius: 12px;
-      max-width: 680px;
+      max-width: 740px;
       width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
@@ -916,9 +1030,9 @@
       <span>Managed Agents · 快速开始 UED 决策实验室</span>
     </div>
     <nav class="main-nav" aria-label="UED 评审章节">
-      <button type="button" data-tab="gallery" onclick="switchMainTab('gallery')">① 竞品场景盘点</button>
-      <button type="button" data-tab="matrix" onclick="switchMainTab('matrix')">② 为什么选这 6 个场景</button>
-      <button type="button" data-tab="final" class="active" onclick="switchMainTab('final')">③ 最终定稿（可操作 + 标注）</button>
+      <button type="button" data-tab="gallery" onclick="switchMainTab('gallery')">① 同行与商业 Agent UED 实拍</button>
+      <button type="button" data-tab="matrix" onclick="switchMainTab('matrix')">② 为什么选这 6 个行业场景</button>
+      <button type="button" data-tab="final" class="active" onclick="switchMainTab('final')">③ 最终定稿（80% 复刻 + 标注）</button>
     </nav>
     <div class="top-right" id="final-top-tools">
       <button type="button" class="lab-btn on" id="btn-toggle-anno" onclick="toggleAnnotations()">
@@ -937,33 +1051,38 @@
         <div class="wrap">
           <div class="page-head">
             <div>
-              <h1>主流平台 Quick Start 摆了哪些场景？（实拍盘点与借避边界）</h1>
-              <p>核对 Kimi、Claude、阿里云百炼、火山 AgentKit 与我方现状的场景池：看清哪些场景靠云沙箱就能出硬核成果，哪些强绑外部商业牌照或海外授权绝不能硬抄（点击截图可放大）。</p>
+              <h1>商业化垂直 Agent 应用 &amp; 同行云底座 UED 实拍盘点</h1>
+              <p>真正的付费目标客户，是想在垂直行业做出商业化 Agent 应用的团队。因此<strong>先看 6 个已跑通商业化的垂直行业 Agent 工作台长啥样（按 80% 神似度复刻来做快速开始），再看 4 家同行云底座怎么设计 3 步开箱漏斗</strong>（点击任意截图可放大）。</p>
+            </div>
+            <div class="filter-pills" id="gallery-filter-bar">
+              <button type="button" class="filter-pill active" data-gfilter="all" onclick="setGalleryFilter('all')">全部实拍 (12)</button>
+              <button type="button" class="filter-pill" data-gfilter="commercial" onclick="setGalleryFilter('commercial')">🔥 商业化行业 Agent 原型 (6)</button>
+              <button type="button" class="filter-pill" data-gfilter="cloud" onclick="setGalleryFilter('cloud')">☁️ 同行云底座 &amp; 现状 (6)</button>
             </div>
           </div>
 
           <div class="shot-grid" id="gallery-grid"></div>
 
           <div class="note-box">
-            <h3>补充核对：Kimi 开放平台「托管智能体 /agent-template」场景池与我方 700+ 现网客户实跑画像</h3>
+            <h3>补充对照：Kimi 开放平台模板库 &amp; 我们线上 700+ 客户的真实用法</h3>
             <table class="clean-table">
               <thead>
                 <tr>
-                  <th style="width:200px">核对对象与出处</th>
-                  <th>它实际摆了哪些场景模板</th>
-                  <th>我们借哪类场景、淘汰哪类场景</th>
+                  <th style="width:210px">对照来源</th>
+                  <th>实际情况是什么</th>
+                  <th>对我们选场景的启发</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Kimi 开放平台 · 托管智能体</strong><br><span style="color:#64748b;font-size:11.5px">platform.kimi.com/docs/hosted-agents/*</span></td>
-                  <td>首屏主推 <strong>PPT 汇报助手、基金估值与账单自动对账、A 股上市公司深度投研、港美股财报三表建模、长文档调研报告</strong>，均自带预置技能包与示例文件。</td>
-                  <td><strong>借通用办公与核算类</strong>：PPT 汇报排版、双账单勾稽对账、调研方案 Word（纯靠云沙箱 Python 脚本即可零误差交付）。<br><strong>淘汰金融投研类</strong>：其 80% 投研卡底层接了同花顺 / Wind / 财新付费牌照接口；我方无此牌照数据源，硬抄会导致模型无数据胡编穿帮。</td>
+                  <td>首页主推 <strong>PPT 助手、账单自动对账、A 股上市公司投研、港美股财报建模、长文档调研报告</strong>，每个模板都配好了技能包和示例文件，点开同样走<strong>「创建智能体 → 配置环境 → 启动会话」3 步预填向导</strong>。</td>
+                  <td><strong>借鉴通用办公算账 + 极简 3 步预填</strong>：做 PPT、两表对账只靠云沙箱跑脚本就能算准排好；全预填 3 步既零打字秒过，又能看清三层资源绑定。<br><strong>不抄金融投研类</strong>：它 80% 投研卡底层接了同花顺、Wind 等付费数据，我们没买这些牌照接口，硬做只会瞎编数字。</td>
                 </tr>
                 <tr>
-                  <td><strong>我方现网 700+ 外部客户实跑画像</strong><br><span style="color:#64748b;font-size:11.5px">双区域脱敏运行抽样（2026-12-24）</span></td>
-                  <td>旧版快速开始摆的是 <strong>Code Review、数据分析、文档问答、自动化运维</strong> 4 个纯提示词空壳；实际纯研发审代码全在本地 Cursor / Claude Code 完成，几乎无人来网页点 Code Review。</td>
-                  <td><strong>真实高频留存场景</strong>集中在：① 装专业排版/核算技能包直出 Office 文档与活公式表格；② 生成带实时算价交互的产品宣传落地页；③ 业务 CSV 经营核算看板。这正是本次 6 大场景的选型依据。</td>
+                  <td><strong>我们线上 700+ 外部客户的真实用法</strong><br><span style="color:#64748b;font-size:11.5px">线上运行记录脱敏抽样（2026-12-24）</span></td>
+                  <td>线上旧版放的是 <strong>通用 Agent、Code Review、研究报告、网页设计</strong> 4 个只有提示词的空模板（模型默认留空）；实际上程序员审代码都在本地编辑器完成，网页端几乎没人点 Code Review。</td>
+                  <td><strong>真正持续花钱的大户都在“沉淀企业自己的家底”</strong>：把公司的排障手册、供应商核对口径、合同签约底线表、汇报母版封进技能包，靠沙箱脚本算准数并通过 API 接进自家后台天天跑。因此我们对齐 Claude + Kimi 正统路线，打造 <strong>6 个可沉淀企业规则的能力样板间</strong>。</td>
                 </tr>
               </tbody>
             </table>
@@ -978,46 +1097,46 @@
         <div class="wrap">
           <div class="page-head">
             <div>
-              <h1>场景选型对比：为什么锁定这 6 个场景、淘汰另外 5 类竞品场景？</h1>
-              <p>从各家竞品 Quick Start 的数十个模板中按 4 条硬标尺逐一过筛，确保每个入选场景都能「零外部配置 1 分钟跑出可下载的硬核成品」。</p>
+              <h1>为什么选这 6 个场景，不选另外 5 类常见场景？</h1>
+              <p>从各家平台的几十个模板里，按下面 4 条标准筛了一遍——保证新用户不用配任何外部账号，点开 1 分钟就能拿到能直接用的文件。</p>
             </div>
             <div class="filter-pills" id="scene-filter-bar">
-              <button type="button" class="filter-pill active" data-filter="all" onclick="setSceneFilter('all')">全部候选场景 (11)</button>
-              <button type="button" class="filter-pill" data-filter="pick" onclick="setSceneFilter('pick')">✅ 本期入选 (6)</button>
-              <button type="button" class="filter-pill" data-filter="drop" onclick="setSceneFilter('drop')">❌ 明确淘汰 (5)</button>
+              <button type="button" class="filter-pill active" data-filter="all" onclick="setSceneFilter('all')">全部候选 (11)</button>
+              <button type="button" class="filter-pill" data-filter="pick" onclick="setSceneFilter('pick')">✅ 本次入选 (6)</button>
+              <button type="button" class="filter-pill" data-filter="drop" onclick="setSceneFilter('drop')">❌ 不选这些 (5)</button>
             </div>
           </div>
 
-          <!-- 4 条准入硬标尺 -->
+          <!-- 4 条筛选标准 -->
           <div class="criteria-grid">
             <div class="crit-card">
-              <strong>标尺 ①：零外部授权开箱即跑</strong>
-              <p>新账号无需先配海外 Slack/GitHub OAuth、无需连私网数据库、不依赖付费金融牌照 API，自带脱敏示例即点即跑。</p>
+              <strong>标准 ①：免配外部账号，开箱即刻验货</strong>
+              <p>自带脱敏业务样本，不用先绑海外 SaaS 授权、不用先连公司内网数据库，也不依赖付费商业金融牌照接口。</p>
             </div>
             <div class="crit-card">
-              <strong>标尺 ②：显出云沙箱 + 技能真壁垒</strong>
-              <p>必须是普通免费聊天框干不了或心算必错、只有靠云沙箱执行 Python 计算与母版脚本才能零误差完成的硬活。</p>
+              <strong>标准 ②：必须靠沙箱跑代码，免费聊天干不了</strong>
+              <p>纯聊天心算几十行金额必错、提复杂 JSON 常漏字段。用云沙箱跑脚本硬校验零差错，一眼拉开付费代差。</p>
             </div>
             <div class="crit-card">
-              <strong>标尺 ③：1 分钟出双份真交付物</strong>
-              <p>跑完右侧当场可交互验货（翻页/筛错账/拖滑块算价），同时产出标准可编辑的 <code>.pptx / .xlsx / .docx / .html</code> 源文件。</p>
+              <strong>标准 ③：瞄准已赚到钱的商业 Agent 行业，复刻 80% 神似</strong>
+              <p>不放散户用一次就走的通用小玩具；对标已跑通高客单价的商业化行业 Agent，客户换上自家 20% 行业规则就能上线卖钱。</p>
             </div>
             <div class="crit-card">
-              <strong>标尺 ④：跨行业高频刚需与复购</strong>
-              <p>覆盖汇报、财务对账、方案撰写、法务审合同、销售报价页、经营复盘 6 类最高频日常工作，试完即可换自己文件复购。</p>
+              <strong>标准 ④：同屏验货下文件，顺手接进业务 API</strong>
+              <p>右边当场预览并下载 <code>.xlsx / .docx / .pptx / .json</code>，右上角直接给「传文件→跑任务→取结果」完整代码接进系统。</p>
             </div>
           </div>
 
           <div class="note-box" style="margin-top:0">
-            <h3>全网竞品 Quick Start 候选场景过筛对比表</h3>
+            <h3>候选场景逐项核对表</h3>
             <table class="clean-table">
               <thead>
                 <tr>
                   <th style="width:195px">候选场景</th>
-                  <th style="width:140px">竞品来源</th>
-                  <th style="width:255px">4 条硬标尺核验</th>
-                  <th>为什么选它 / 为什么淘汰它（落到我方平台的真实后果）</th>
-                  <th style="width:130px">选型结论</th>
+                  <th style="width:145px">参考来源</th>
+                  <th style="width:275px">对照上面 4 条标准</th>
+                  <th>为什么选它 / 为什么不选</th>
+                  <th style="width:125px">结论</th>
                 </tr>
               </thead>
               <tbody id="scene-compare-tbody"></tbody>
@@ -1041,25 +1160,25 @@
               <div class="portal-crumb">Managed Agents &nbsp;/&nbsp; <b id="crumb-current">快速开始</b></div>
               <div class="portal-top-right">
                 <span style="color:#64748b;font-size:11.5px">API: https://agent.qiniuapi.com</span>
-                <span class="skill-pill-dark">&gt;_ Managed Agents Skills</span>
+                <button type="button" class="skill-pill-dark" style="border:none" onclick="openApiModal()">&gt;_ Managed Agents Skills</button>
               </div>
             </div>
             <div class="portal-body">
               <nav class="portal-nav">
                 <div class="p-group">工作区</div>
                 <div class="p-item active" id="nav-qs" onclick="resetFinalDemo()"><span>⚡ 快速开始</span></div>
-                <div class="p-item" id="nav-agents"><span>智能体 Agent</span><span class="p-count" id="cnt-agents">2</span></div>
-                <div class="p-item" id="nav-sessions"><span>会话</span><span class="p-count" id="cnt-sessions">5</span></div>
-                <div class="p-item" onclick="openScheduleModal()"><span>任务（定时）</span></div>
-                <div class="p-item"><span>环境</span><span class="p-count">1</span></div>
-                <div class="p-item"><span>记忆</span></div>
-                <div class="p-item"><span>凭据库</span></div>
+                <div class="p-item" id="nav-agents" onclick="hintPortalNav('智能体 Agent 列表')"><span>智能体 Agent</span><span class="p-count" id="cnt-agents">2</span></div>
+                <div class="p-item" id="nav-sessions" onclick="if(state.screen!=='workspace')hintPortalNav('会话列表')"><span>会话</span><span class="p-count" id="cnt-sessions">5</span></div>
+                <div class="p-item" onclick="hintPortalNav('定时任务（Deployments）管理页')"><span>任务（定时）</span></div>
+                <div class="p-item" onclick="hintPortalNav('执行环境管理页')"><span>环境</span><span class="p-count">1</span></div>
+                <div class="p-item" onclick="hintPortalNav('记忆库管理页')"><span>记忆</span></div>
+                <div class="p-item" onclick="hintPortalNav('凭据库（Vault）管理页')"><span>凭据库</span></div>
                 <div class="p-group">资源库</div>
-                <div class="p-item"><span>技能</span><span class="p-count">6</span></div>
-                <div class="p-item"><span>文件</span></div>
+                <div class="p-item" onclick="hintPortalNav('官方与自定义技能库')"><span>技能</span><span class="p-count">6</span></div>
+                <div class="p-item" onclick="hintPortalNav('文件存储列表')"><span>文件</span></div>
                 <div class="p-group">服务设置</div>
-                <div class="p-item"><span>API Key</span></div>
-                <div class="p-item"><span>Webhook</span></div>
+                <div class="p-item" onclick="hintPortalNav('服务设置 · API Key 管理页')"><span>API Key</span></div>
+                <div class="p-item" onclick="hintPortalNav('Webhook 事件通知页')"><span>Webhook</span></div>
               </nav>
               <div class="portal-main" id="portal-main"></div>
             </div>
@@ -1079,273 +1198,380 @@
       <strong id="lb-title"></strong>
       <button type="button" class="lab-btn" onclick="closeLightbox()">✕ 关闭</button>
     </div>
-    <img id="lb-img" src="" alt="" style="max-width:100%;max-height:84vh;border-radius:10px;background:#fff;box-shadow:0 16px 48px rgba(0,0,0,0.4)" />
+    <img id="lb-img" alt="" style="max-width:100%;max-height:84vh;border-radius:10px;background:#fff;box-shadow:0 16px 48px rgba(0,0,0,0.4)" />
   </div>
 </div>
 
-<!-- API 代码与定时任务转化弹窗 -->
+<!-- API 代码与本地编辑器 Skill 接入弹窗 -->
 <div class="modal-mask" id="integrate-modal" onclick="closeIntegrateModal()">
   <div class="modal-card" onclick="event.stopPropagation()">
     <div style="padding:13px 18px;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center">
       <strong id="modal-title" style="font-size:15px">接入业务代码或本地 AI 编辑器</strong>
       <button type="button" class="qn-ghost-btn" style="height:28px;padding:0 10px" onclick="closeIntegrateModal()">关闭</button>
     </div>
-    <div style="padding:16px 18px;font-size:12.8px" id="modal-body"></div>
+    <div style="padding:14px 18px 18px;font-size:12.8px;overflow-y:auto" id="modal-body"></div>
   </div>
 </div>
 
 <div class="toast-tip" id="toast"></div>
 
 <script>
-  /* ==================== 1. 竞品 Quick Start 场景实拍盘点 ==================== */
+  /* ==================== 1. 商业化行业 Agent 原型 & 同行云底座 UED 实拍盘点 ==================== */
   const GALLERY_SHOTS = [
     {
-      title: 'Anthropic Claude · 9 大官方 Quickstart 场景池',
-      badge: '协议原版对照',
+      group: 'commercial',
+      tplKey: 'sop-responder',
+      title: '[客服 / IT 运维] Intercom Fin · 规程代码排障工作台',
+      badge: '商业化标杆 · 80%复刻对象',
+      badgeTone: 'ok',
+      img: 'assets/15-comm-intercom-fin-sop.jpg',
+      scene: '左栏定义多步排障 SOP 规程并执行代码硬校验（Run code），右栏在工单对话中有据可查地自动答复客户并调连接器回写系统。',
+      craft: '按解决工单量收费的吸金王：核心不是大模型自由闲聊，而是“企业私有排障规程 + 代码硬校验 + 工单系统回写闭环”。',
+      fit: '我们用「排障手册 Skill + 云沙箱筛日志脚本 + 右侧命中条款诊断卡与工单回写 JSON」直接复刻出 80% 神似体验。'
+    },
+    {
+      group: 'commercial',
+      tplKey: 'json-extractor',
+      title: '[供应链 / ERP 单据] Extend AI · 发票双栏核验工作台',
+      badge: '商业化标杆 · 80%复刻对象',
+      badgeTone: 'ok',
+      img: 'assets/16-comm-extend-invoice-review.png',
+      scene: '左栏展示原始供应商非标发票/采购单，右栏按企业 Schema 提取字段与行明细表，核验置信度与总额无误后输出标准 JSON。',
+      craft: '解决传统 RPA 遇到供应商改版就崩的刚需；右栏同时提供可视化字段审核卡片与 `{}` 标准 JSON 切换视图。',
+      fit: '我们用「入库 Schema 与税号白名单 Skill + Python 单价×数量+税额硬校验 + 右侧双视图复核台」复刻 80% 核心工作流。'
+    },
+    {
+      group: 'commercial',
+      tplKey: 'excel-reconcile',
+      title: '[财税审计] FloQast · 企业总账与银行流水自动勾稽',
+      badge: '商业化标杆 · 80%复刻对象',
+      badgeTone: 'ok',
+      img: 'assets/17-comm-floqast-reconcile.jpg',
+      scene: '并排比对企业总账（GL）与银行/支付渠道流水（Bank），AI 自动勾稽匹配平账项，单独拎出漏单与金额尾差供财务复核关账。',
+      craft: '财务月末关账错一分钱都不行，企业高价买单的就是“按渠道手续费规则逐笔自动勾稽 + 可审计的完整底稿”。',
+      fit: '我们用「渠道扣率规则 Skill + 沙箱双向勾稽脚本 + 右侧短款漏单筛选台与 43 处活公式 .xlsx 底稿」复刻 80% 核心体验。'
+    },
+    {
+      group: 'commercial',
+      tplKey: 'data-dashboard',
+      title: '[电商零售 / 经营 BI] Julius AI · Python 数据清洗与看板',
+      badge: '商业化标杆 · 80%复刻对象',
+      badgeTone: 'ok',
+      img: 'assets/18-comm-julius-data-analyst.jpg',
+      scene: '业务人员上传原始表格，底层自动跑 Python 清洗核算，右侧同屏渲染多维趋势图表、关键指标卡与异动归因摘要。',
+      craft: '电商与增长团队高频付费：彻底省去每周手工拼多平台脏 CSV 的苦力，算得准且图表结论当场可交互查验。',
+      fit: '我们用「多平台脏表映射与净毛利口径 Skill + 右侧亏损买量预警筛选看板 + 活公式汇总 .xlsx」复刻 80% 商业 BI 体验。'
+    },
+    {
+      group: 'commercial',
+      tplKey: 'contract-audit',
+      title: '[法律合规] Spellbook · 签约底线分级与一键替换条款',
+      badge: '商业化标杆 · 80%复刻对象',
+      badgeTone: 'ok',
+      img: 'assets/19-comm-spellbook-redline.png',
+      scene: '在合同旁弹出审查卡：标出 Critical 红灯风险等级，在原条款上划红线删除风险句、绿色高亮赔偿上限替换词并提供 Apply Redline。',
+      craft: '律所与企业法务高客单价买单：不讲空泛套话，严格按公司自己的签约让步底线逐条卡关并给出现成替换条文。',
+      fit: '我们用「企业签约底线 Playbook Skill + 右侧红黄绿分级与一键复制替换词修订台 + 审查意见书 .docx」复刻 80% 神韵。'
+    },
+    {
+      group: 'commercial',
+      tplKey: 'ppt-deck',
+      title: '[企服咨询 / 汇报] Gamma · 品牌母版 16:9 演示工作台',
+      badge: '商业化标杆 · 80%复刻对象',
+      badgeTone: 'ok',
+      img: 'assets/20-comm-gamma-deck-workspace.png',
+      scene: '左侧多页幻灯片缩略图目录，中央套用统一品牌主题（Theme）渲染 16:9 商业汇报卡片，右上角一键在线放映（Present）或导出 PPTX。',
+      craft: '年收入破亿美金的商业交付标杆：让业务纪要/尽调数据一步变成符合企业 VI 规范的在线可放映、本地可编辑幻灯片。',
+      fit: '我们用「企业 VI 母版与 QBR 骨架 Skill + 右侧 16:9 在线翻页放映台 + 原生可编辑矢量 .pptx」复刻 80% 商业汇报引擎。'
+    },
+    {
+      group: 'cloud',
+      title: 'Kimi 开放平台 · 托管智能体「快速开始」模板墙',
+      badge: '同行云底座',
+      badgeTone: 'warn',
+      img: 'assets/14-kimi-quickstart-home.png',
+      scene: '首屏铺行业模板卡（底部明示 技能 ×N · 插件 ×N · 预设提示词），右上角放「+ 从空白创建」，80% 卡片聚焦重度金融投研与对账。',
+      craft: '每张卡带齐技能包与 3 步全预填向导非常顺滑；但金融投研卡强绑同花顺、万得（Wind）等付费商业数据牌照接口。',
+      fit: '借鉴它“首屏亮技能配置 + 右上角空白创建 + 3 步全预填”；避开我们没有付费行情牌照、硬上会瞎编穿帮的股票投研卡。'
+    },
+    {
+      group: 'cloud',
+      title: 'Anthropic Claude · 官方 9 个快速开始模板',
+      badge: '同行云底座',
       badgeTone: 'blue',
       img: 'assets/08-claude-latest-quickstart-home.jpg',
-      scene: '摆了 Slack 周报汇总、Linear 工单分诊、Sentry 告警排查、GitHub PR 巡检、业务 CSV 数据清洗看板等 9 张卡。',
-      craft: '其中 6 张卡强依赖海外 Slack / Linear / Jira 等企业 OAuth 授权；仅“上传本地业务表做数据清洗看板”零外部依赖。',
-      fit: '借其「业务数据表清洗与多维看板」场景；淘汰国内水土不服且新账号零凭据第一步就鉴权报错的海外 SaaS 串联卡。'
+      scene: '放了 6 张海外办公软件串联卡（Slack、Linear、Sentry 等）+ 3 张零授权通用卡（深度调研、数据分析、结构化提取）。',
+      craft: '那 6 张串联卡必须先绑海外软件账号授权；只有“数据分析”和“结构化提取”不用配外部账号，点开就能跑通。',
+      fit: '借鉴免外部授权、自带样本即可在沙箱跑通的设计；去掉国内很少用、新账号一进来就卡在外部授权的海外软件卡。'
     },
     {
-      title: '阿里云百炼 Managed Agents · 快速开始场景池',
-      badge: '国内同构对照',
+      group: 'cloud',
+      title: '阿里云百炼 Managed Agents · 快速开始',
+      badge: '同行云底座',
       badgeTone: 'warn',
       img: 'assets/06-bailian-quickstart-home.jpg',
-      scene: '入门前排摆了「周报生成、简历润色、多语言翻译」，进阶摆了「家装效果图渲染、营销短视频生成、长文档报告」。',
-      craft: '前排纯文字润色靠普通免费聊天框 3 秒就能回；后排家装与短视频强绑阿里自家万相生图/生视频视觉大模型。',
-      fit: '借「正式调研与方案长文档」；淘汰显不出云沙箱价值的“写周报/翻译”轻文本卡，以及我方沙箱无内置算力的生视频卡。'
+      scene: '前排塞了写周报、改简历、多语言翻译 3 张个人轻场景；进阶是家装效果图与漫游视频；向导采用 4 步全预填默认值。',
+      craft: '普通散户不会为了改简历专门注册云控制台绑 API Key 付费，开发者点进来又觉得像玩具；但它的全预填轻向导很顺畅。',
+      fit: '借鉴它“必填项全带默认值、收起复杂配置”的轻向导；坚决不走“改简历/写周报”这种零行业属性、赚不到钱的散户路线。'
     },
     {
-      title: '火山引擎 AgentKit · 行业场景模板库',
-      badge: '国内同构对照',
+      group: 'cloud',
+      title: '火山引擎 AgentKit · 行业场景模板弹窗',
+      badge: '同行云底座',
       badgeTone: 'warn',
       img: 'assets/05-volc-scene-templates.png',
-      scene: '主打企业行业样板：电商带货视频、AI 漫剧连载、连接企业数据库的 SQL 智能问数、企业营销落地页。',
-      craft: '命名直指业务交付物对非研发很友好；但 SQL 问数必须先连客户私网数据库（空账号无库可查），漫剧耗时极长。',
-      fit: '借「产品营销落地页」并升级内置实时算价器；淘汰空账号无库可查的私网 SQL 问数与重多媒体管线场景。'
+      scene: '主打具象行业样板：电商营销视频、AI 漫剧、门店视觉巡检、连企业数据库查数（智能问数）。',
+      craft: '带明确行业属性的卡片很吸引企业客户；但查数据库得先连公司内网、未初始化专属网关还会直接锁死创建按钮。',
+      fit: '吸收“强行业属性”思路，同时发挥我们云沙箱免网关秒拉起的优势，自带脱敏行业样本让客户 1 分钟跑通验货。'
     },
     {
-      title: '七牛当前线上旧版 · 4 个纯提示词空壳场景',
-      badge: '自家现状痛点',
+      group: 'cloud',
+      title: 'Anthropic Claude · 试跑完直接生成真 ID 接入代码',
+      badge: '转化衔接参考',
+      badgeTone: 'blue',
+      img: 'assets/04-claude-inline-chat-and-code.png',
+      scene: '试跑出结果后，同页直接给出填好了真实 agent_id 和 environment_id 的多语言调用代码与本地编辑器指令。',
+      craft: '把快速开始当成“1 分钟验货样板间”——验完货直接给能跑通的真代码，技术团队顺手就能搬进自家业务后台。',
+      fit: '我们跑通 80% 商业复刻样板后，右上角直接给「传文件→跑任务→取结果」真实 /v1 代码，客户换 20% 规则即可上线自有产品。'
+    },
+    {
+      group: 'cloud',
+      title: '七牛当前线上旧版 · 4 个纯提示词空壳模板',
+      badge: '我们线上现状',
       badgeTone: 'bad',
       img: 'assets/01-qiniu-current-form.png',
-      scene: '目前线上摆的是 Code Review、数据分析、文档问答、自动化运维 4 张纯文本提示词卡（0 技能包、0 示例文件）。',
-      craft: '结合现网 700+ 客户画像：纯研发审代码全在本地 Cursor / Claude Code 完成，几乎无人来网页点 Code Review，且模型默认留空必报错。',
-      fit: '彻底下线纯提示词空壳卡，全部升级为自带「官方防错技能包 + 脱敏示例文件 + 推荐模型」的 6 大业务交付场景。'
-    },
-    {
-      title: 'Anthropic Claude · 场景试跑后的真 ID 代码接力',
-      badge: '转化出口借鉴',
-      badgeTone: 'ok',
-      img: 'assets/04-claude-inline-chat-and-code.png',
-      scene: '选完场景 1 分钟跑出成果后，在会话页直接把刚创建的真实 agent_id 与 environment_id 塞进 API 代码与本地 Skill。',
-      craft: '避免网页试玩沦为一次性玩具——个人用户可一键转为每日定时任务，研发可直接复制真 ID 代码接进业务后台。',
-      fit: '6 大场景跑出 Office/看板成品后，统一衔接「换自有文件重跑 / 设每日定时任务 / 复制真 ID API 代码」三条转化出口。'
-    },
-    {
-      title: '我方改版定稿实拍 · 精选 6 大高价值场景模板墙',
-      badge: '本期定稿阵容',
-      badgeTone: 'ok',
-      img: 'assets/11-poc-6-cards-wall.png',
-      scene: '锁定 PPT 汇报、Excel 自动对账、调研方案 Word、合同风险审查、产品宣传与报价页、经营数据 ROI 看板 6 大场景。',
-      craft: '100% 零外部付费 API 与零第三方 OAuth 门槛，全部依靠云沙箱 Python 精确核算与母版排版直出双份可下载真文件。',
-      fit: '已在本地连真沙箱实测跑通全部 6 套官方技能包交付（详见第 ② 章逐项选型对比表与第 ③ 章在线交互试玩）。'
+      scene: '现在线上放的是 通用 Agent、Code Review、研究报告、网页设计 4 张纯文字卡，没挂任何技能包，也没配示例文件。',
+      craft: '抽样了 700 多个外部客户：程序员审代码都在本地编辑器完成，网页端几乎没人点 Code Review；且表单里模型默认留空，点下一步必报错。',
+      fit: '撤掉这 4 个无行业属性的空壳卡，全面升级为第 ③ 页可交互的「6 大商业化垂直行业 Agent 80% 神似复刻样板间」。'
     }
   ];
 
   /* ==================== 1.5 全网候选场景选型与淘汰对比数据 ==================== */
+  const PICK_CHECKS = [
+    { label: '✓ ① 免外部账号', ok: true },
+    { label: '✓ ② 沙箱代码硬校验', ok: true },
+    { label: '✓ ③ 可沉淀企业家底', ok: true },
+    { label: '✓ ④ 预览+API闭环', ok: true }
+  ];
+
   const SCENE_CANDIDATES = [
     {
       kind: 'pick',
-      tplKey: 'ppt-deck',
-      name: '1. PPT 汇报生成',
-      sub: '预置技能：office-pptx + 示例纪要',
-      source: '对标 Kimi PPT 助手',
-      checks: [
-        { label: '✓ 免外部授权', ok: true },
-        { label: '✓ 沙箱母版渲染', ok: true },
-        { label: '✓ 直出 .pptx', ok: true },
-        { label: '✓ 全岗位刚需', ok: true }
-      ],
-      reason: '职场汇报最高频刚需。普通聊天框只能给大纲文字；云沙箱调用 <code>office-pptx</code> 技能包可直接渲染 16:9 商务/庆典母版、图表与时间轴，当场翻页放映并下载可编辑 <code>.pptx</code>。'
+      tplKey: 'sop-responder',
+      name: '1. [客服/IT运维] 售后工单与日志排障',
+      sub: '80% 复刻 Intercom Fin ｜ 客户换 20% 错误码手册即可上线',
+      source: '商业标杆 Intercom Fin + 线上真实工单客户',
+      checks: PICK_CHECKS,
+      reason: '智能客服工单是全球商业化最成熟的头号 Agent 赛道。用技能包内置《错误码 Runbook + SLA 表》配合沙箱脚本筛日志定根因，右侧直出溯源回单与工单回写 JSON，精准吸引做客服/运维系统的研发团队。'
+    },
+    {
+      kind: 'pick',
+      tplKey: 'json-extractor',
+      name: '2. [供应链/ERP] 非标采购单据核验',
+      sub: '80% 复刻 Extend AI ｜ 客户换 20% 入库 Schema 与税号库即可上线',
+      source: '商业标杆 Extend / Rossum + 财务单据 SaaS',
+      checks: PICK_CHECKS,
+      reason: '供应链与财务软件团队最痛“供应商一改单据版式 RPA 就崩、纯大模型又算错行加总”。沙箱提字段后用 Python 硬核对「单价×数量+税额=总额」，右侧双栏核验并输出 ERP 直读 <code>.json</code>。'
     },
     {
       kind: 'pick',
       tplKey: 'excel-reconcile',
-      name: '2. Excel 自动对账',
-      sub: '预置技能：excel-reconcile-model + 双账单',
-      source: '对标 Kimi 对账助手',
-      checks: [
-        { label: '✓ 免外部授权', ok: true },
-        { label: '✓ Python 零误差勾稽', ok: true },
-        { label: '✓ 活公式 .xlsx', ok: true },
-        { label: '✓ 财务/运营高频', ok: true }
-      ],
-      reason: '<strong>最能体现云沙箱不可替代性的场景</strong>：纯大模型心算几十行金额必算错；沙箱跑 Python 逐笔比对订单总账与渠道回款单，直出带 43 处 <code>SUMIF</code> 活公式零报错的三页签 <code>.xlsx</code>，且天然适合转每日定时对账。'
-    },
-    {
-      kind: 'pick',
-      tplKey: 'word-report',
-      name: '3. 调研与方案 Word',
-      sub: '预置技能：office-docx + 踩点笔记',
-      source: '对标 Kimi / 百炼长文档',
-      checks: [
-        { label: '✓ 免外部授权', ok: true },
-        { label: '✓ 测算+三线表排版', ok: true },
-        { label: '✓ 标准 .docx', ok: true },
-        { label: '✓ 立项/咨询刚需', ok: true }
-      ],
-      reason: '把零散调研速记边用 Python 测算盈亏平衡点、边渲染成带微软雅黑多级标题、导读框与标准三线表的正式 <code>.docx</code> 立项书（避开容易超时的 LaTeX，秒级出稿）。'
-    },
-    {
-      kind: 'pick',
-      tplKey: 'contract-audit',
-      name: '4. 合同风险审查',
-      sub: '预置技能：contract-risk-audit + 待审合同',
-      source: '企业采购/法务高频场景',
-      checks: [
-        { label: '✓ 免外部授权', ok: true },
-        { label: '✓ 分级排雷+意见书', ok: true },
-        { label: '✓ 审查 .docx', ok: true },
-        { label: '✓ 跨行业通用', ok: true }
-      ],
-      reason: '中小企采购、外包、租铺每天都遇合同审查。自带埋好典型霸王条款（默示验收、产权归乙方）的待审草稿，站在我方立场给出可一键复制的替换条文与正式 <code>.docx</code> 意见书，用户一眼看懂专业度并愿意换真合同重跑。'
-    },
-    {
-      kind: 'pick',
-      tplKey: 'web-showcase',
-      name: '5. 产品宣传与报价页',
-      sub: '预置技能：web-showcase-design',
-      source: '现网客户高频建站场景 + 火山',
-      checks: [
-        { label: '✓ 免外部授权', ok: true },
-        { label: '✓ 内置实时算价器', ok: true },
-        { label: '✓ 自包含 .html', ok: true },
-        { label: '✓ 市场/销售刚需', ok: true }
-      ],
-      reason: '来自我方现网外部客户高频留存用法。不只是静态海报，而是在单文件 HTML 里内置可切换规格、拖动采购套数自动打折的<strong>实时交互算价器</strong>，零外部 CDN 死链，视觉冲击力最强。'
+      name: '3. [财税审计] 财务双表自动勾稽',
+      sub: '80% 复刻 FloQast ｜ 客户换 20% 渠道扣率与关账母版即可上线',
+      source: '商业标杆 FloQast / Numeric + Kimi 对账助手',
+      checks: PICK_CHECKS,
+      reason: '企业财税关账错一分钱都不行。沙箱按渠道手续费扣率规则逐笔双向勾稽订单总账与支付流水，拎出短款、未回款与漏单，右侧复刻差异查账台并导出 43 处 <code>SUMIF</code> 活公式零报错 <code>.xlsx</code>。'
     },
     {
       kind: 'pick',
       tplKey: 'data-dashboard',
-      name: '6. 经营数据图表看板',
-      sub: '预置技能：biz-data-dashboard + 销售表',
-      source: '对标 Claude 数据分析卡',
-      checks: [
-        { label: '✓ 免外部授权', ok: true },
-        { label: '✓ Python 算 ROI/CAC', ok: true },
-        { label: '✓ 交互看板 + .xlsx', ok: true },
-        { label: '✓ 老板/运营复盘', ok: true }
-      ],
-      reason: '上传任意销售或投放 CSV，沙箱调用 Python 精准核算各渠道毛利率、获客成本 CAC 与 ROI，自动揪出亏损渠道，同时输出支持多维筛选的 SVG 图表看板与活公式汇总 Excel。'
+      name: '4. [电商/零售BI] 多渠道经营与投放诊断',
+      sub: '80% 复刻 Julius AI ｜ 客户换 20% 平台表头映射与毛利口径即可上线',
+      source: '商业标杆 Julius AI / Triple Whale',
+      checks: PICK_CHECKS,
+      reason: '电商与零售 SaaS 客户高频刚需。把多平台脏表清洗映射和净毛利算法封进技能脚本，上传明细自动算准各渠道 ROI、标红亏损买量预警，同屏渲染交互筛选看板与活公式汇总 <code>.xlsx</code>。'
+    },
+    {
+      kind: 'pick',
+      tplKey: 'contract-audit',
+      name: '5. [法律合规] 合同红线审查',
+      sub: '80% 复刻 Spellbook ｜ 客户换 20% 签约让步底线表即可上线',
+      source: '商业标杆 Spellbook / Harvey',
+      checks: PICK_CHECKS,
+      reason: '法律合规是高客单价垂直 Agent 代表行业。严格对照技能包内《签约底线 Playbook》逐条打红/黄/绿风险灯，右侧复刻一键复制替换条文（Redline）工作台与正式审查意见书 <code>.docx</code>。'
+    },
+    {
+      kind: 'pick',
+      tplKey: 'ppt-deck',
+      name: '6. [企服/咨询] 商业尽调与 QBR 汇报',
+      sub: '80% 复刻 Gamma ｜ 客户换 20% 企业品牌 VI 母版即可嵌进 SaaS',
+      source: '商业标杆 Gamma + 企业 SaaS 报告导出场景',
+      checks: PICK_CHECKS,
+      reason: '对标年营收破亿美金的 Gamma：套用企业品牌配色母版，把业务纪要或客户数据自动排成右侧 16:9 在线翻页放映台与原生可编辑 <code>.pptx</code>，极易被各类 B2B SaaS 集成为“一键导出客户汇报”引擎。'
     },
     {
       kind: 'drop',
-      name: '金融个股投研与财报三表建模',
+      name: '股票投研与财报三表建模',
       sub: '如：A 股深度研报、港美股估值建模',
-      source: 'Kimi 托管智能体（占其 80% 卡片）',
+      source: 'Kimi 托管智能体（占它 80% 卡片）',
       checks: [
-        { label: '✕ 强绑付费金融牌照 API', ok: false },
-        { label: '✓ 沙箱建模', ok: true },
-        { label: '✓ 出报告', ok: true },
-        { label: '✕ 垂直窄众', ok: false }
+        { label: '✕ ① 缺付费金融数据', ok: false },
+        { label: '✓ ② 沙箱代码硬校验', ok: true },
+        { label: '✓ ③ 可沉淀估值模板', ok: true },
+        { label: '✕ ④ 受众窄易穿帮', ok: false }
       ],
-      reason: '<strong>为什么不抄：缺底层牌照数据源必穿帮。</strong>Kimi 底层付费接入了同花顺 / Wind / 财新商业金融接口；我方沙箱无此类牌照数据，若硬摆投研卡，模型拿不到实时准确财报只能胡编数字，金融用户一试即崩。'
+      reason: '<strong>不选原因：我们没有付费金融牌照数据源。</strong>Kimi 底层接了同花顺、Wind 等商业金融接口；我们沙箱拿不到实时财报，硬放上去模型只能瞎编数字，用户一试就露馅。'
     },
     {
       kind: 'drop',
-      name: '海外办公 SaaS 自动串联',
-      sub: '如：Slack 日报汇总、Linear/Jira 分诊',
-      source: 'Claude Managed Agents（前 6 张卡）',
+      name: '海外办公软件自动串联',
+      sub: '如：Slack 日报汇总、Linear/Jira 工单串联',
+      source: 'Claude 快速开始（前 6 张卡）',
       checks: [
-        { label: '✕ 需先配海外 OAuth 凭据', ok: false },
-        { label: '✕ 轻脚本调用', ok: false },
-        { label: '✕ 无本地文件产物', ok: false },
-        { label: '✕ 国内水土不服', ok: false }
+        { label: '✕ ① 先绑海外账号', ok: false },
+        { label: '✕ ② 仅调接口传话', ok: false },
+        { label: '✓ ③ 可沉淀团队流', ok: true },
+        { label: '✕ ④ 冷启动跑不通', ok: false }
       ],
-      reason: '<strong>为什么不抄：新账号零凭据第一步即卡死。</strong>国内企业极少全套使用 Slack + Linear；且新用户刚进快速开始尚未配置凭据库（Vault）与 MCP 授权，点开只会报 <code>401 Unauthorized</code>，违背“开箱 1 分钟跑通”原则。'
+      reason: '<strong>不选原因：新用户没配外部授权，点开第一步就报错。</strong>国内企业很少用 Slack + Linear，且冷启动未配凭据库无法闭环；我们改为自带日志/工单样本免授权直接体验排障能力。'
     },
     {
       kind: 'drop',
-      name: '纯文字轻文案生成与润色',
-      sub: '如：写周报、简历优化、多语言翻译',
-      source: '阿里云百炼（入门前 3 张卡）',
+      name: '写周报、改简历、排小红书等个人散户工具',
+      sub: '如：简历润色、翻译、个人网红图文小工具',
+      source: '阿里云百炼入门卡 / C 端会员产品',
       checks: [
-        { label: '✓ 免外部授权', ok: true },
-        { label: '✕ 零沙箱/零技能壁垒', ok: false },
-        { label: '✕ 仅聊天框纯文本', ok: false },
-        { label: '✓ 常见需求', ok: true }
+        { label: '✓ ① 免外部账号', ok: true },
+        { label: '✕ ② 免费聊天就能做', ok: false },
+        { label: '✕ ③ 零企业资产沉淀', ok: false },
+        { label: '✕ ④ 散户不绑云API', ok: false }
       ],
-      reason: '<strong>为什么不抄：显不出 Managed Agents 的付费价值。</strong>回一段文字在任何免费网页聊天框 3 秒就能完成，完全用不上云沙箱执行代码与文件交付能力，用户试完觉得“跟普通聊天没区别”不会付费留存。'
+      reason: '<strong>不选原因：竞品云控制台均不走 C 端个人路线。</strong>普通个人用户都在豆包/kimi.com 网页端白嫖或买月卡，不会注册云厂商控制台绑 API Key 按量付费；且用一次就走，沉淀不下长期消耗。'
     },
     {
       kind: 'drop',
-      name: 'AI 漫剧连载 / 电商视频 / 家装渲染',
-      sub: '如：多镜头营销短视频、户型效果图',
+      name: 'AI 漫剧、带货短视频、家装效果图',
+      sub: '如：多镜头营销视频、户型渲染图',
       source: '火山 AgentKit / 阿里云百炼',
       checks: [
-        { label: '✕ 强绑专有音视频大模型', ok: false },
-        { label: '✕ 耗时 3~8 分钟易流失', ok: false },
-        { label: '✓ 多媒体产物', ok: true },
-        { label: '✕ 垂直行业', ok: false }
+        { label: '✕ ① 需专有视频模型', ok: false },
+        { label: '✕ ② 等几分钟太慢', ok: false },
+        { label: '✕ ③ 仅特定行业用', ok: false },
+        { label: '✓ ④ 可下载音视频', ok: true }
       ],
-      reason: '<strong>为什么不抄：缺内置多模态生成管线且首轮等待过长。</strong>竞品此类卡片旨在捆绑推销自家文生视频/生图模型计费；我方标准云沙箱专注代码计算与文档工具链，且生成视频动辄等待数分钟，不适合做 1 分钟快速开始。'
+      reason: '<strong>不选原因：强绑厂商自有生视频模型，且等待过久。</strong>竞品放这些是为了交叉销售自家多模态大模型；我们核心优势在代码沙箱计算与企业知识包执行，生视频动辄等几分钟不适合首站验货。'
     },
     {
       kind: 'drop',
-      name: '纯研发 Code Review / 私网 SQL 问数',
-      sub: '如：Git PR 审查、连企业库自然语言查数',
+      name: '网页端审代码 / 连企业私网数据库查数',
+      sub: '如：Code Review、连私网库 SQL 问数',
       source: '七牛线上旧版 / 火山 AgentKit',
       checks: [
-        { label: '✕ 需连代码仓或私网数据库', ok: false },
-        { label: '✓ 工具调用', ok: true },
-        { label: '✕ 空账号无库可查', ok: false },
-        { label: '✕ 网页端低频', ok: false }
+        { label: '✕ ① 先连代码仓/私网', ok: false },
+        { label: '✓ ② 能调工具查改', ok: true },
+        { label: '✓ ③ 可沉淀库表语义', ok: true },
+        { label: '✕ ④ 空账号网页没人点', ok: false }
       ],
-      reason: '<strong>为什么不抄：现网数据已验证网页端无人点。</strong>700+ 客户抽样表明纯研发日常审 PR 已全部在本地 Cursor / Claude Code 内完成；而 SQL 问数在新用户未打通私网数据库前根本无表可查。研发自由定制统一由右上角「从空白创建」承接。'
+      reason: '<strong>不选原因：线上 700+ 客户数据证明网页端几乎无人点。</strong>程序员日常审代码全在本地 Cursor / Claude Code 完成；连私网数据库则需先额外部署打通网络，新账号进来没表可查。自定义需求统一走右上角「从空白创建」。'
     }
   ];
 
-  /* ==================== 2. 六大定稿场景与 SVG 预览图 ==================== */
+  /* ==================== 2. 六大商业化行业 Agent 80% 复刻样板间 ==================== */
   const TEMPLATES = [
     {
-      key: 'ppt-deck',
-      title: 'PPT 汇报生成',
-      agentName: 'PPT 汇报生成助手',
-      desc: '输入主题或上传纪要，自动排版生成可编辑 .pptx。',
-      meta: '自带示例纪要',
-      skillId: 'office-pptx',
-      skillTitle: 'PPT 商务汇报排版与预览（office-pptx）',
-      agentDesc: '套用中文商务与庆典母版，自动完成大纲提炼、图表时间轴排版与可编辑 .pptx 交付。',
-      system: '你是一名专业的商务演示文稿策划与排版顾问，面向业务用户交付可直接用于汇报的可编辑 .pptx 文件。\n1. 读取并调用挂载的 office-pptx 技能包渲染 16:9 中文母版幻灯片，灵活组合封面、指标大卡、条形图、时间轴与对比表；\n2. 每次任务同步产出可编辑 .pptx 与支持翻页放映的在线预览页，回复中严禁暴露内部服务器路径。',
-      sampleFiles: [{ name: '2026_Q3业务复盘与Q4增长规划纪要.md', size: '2.4 KB' }],
-      customUploadMock: { name: '2026年度部门述职与明年规划提纲.docx', size: '38.6 KB' },
+      key: 'sop-responder',
+      industry: '客服 / IT 运维',
+      replicaOf: '80% 复刻 Intercom Fin',
+      title: '售后工单与日志排障 Agent',
+      agentName: '线上故障与技术工单排障助手',
+      desc: '按内置排障规程与脚本筛日志定根因，生成溯源回单与工单回写 JSON。',
+      meta: '★ 80% 复刻 Intercom Fin',
+      prime: true,
+      skillId: 'runbook-ticket-triage',
+      skillTitle: '技术支持排障 Runbook 与 SLA 定级包（runbook-ticket-triage）',
+      skillAssets: [
+        'SKILL.md（先跑脚本聚合报错堆栈 → 查手册定根因 → 按 SLA 定级 → 生成新案例沉淀草案）',
+        'references/网关与微服务错误码Runbook_v3.md（团队持续积累的真实故障排查手册與常见坑）',
+        'references/企业客户SLA分级与升级路由表.csv（P0~P3 响应时限与责任组映射）',
+        'scripts/correlate_error_log.py（毫秒级提取高频异常堆栈、上游耗时与关联 TraceID）'
+      ],
+      moatTip: '把 references/ 下的样板手册换成贵司自己的系统错误码字典与客服 SOP，每解决一次新故障就追加一条，越用越准。',
+      agentDesc: '封装团队内部错误码手册与日志提取脚本，针对客户报错工单或告警日志自动定位根因、输出处置回单并回写工单系统。',
+      system: '你是一名严格遵循企业排障 Runbook 技能包的二线技术支持与 SRE 诊断助手。\n1. 收到报错日志或客户工单后，先调用 runbook-ticket-triage 内的脚本聚合异常堆栈与超时分布，严禁脱离手册凭空猜测；\n2. 对照内部《错误码 Runbook》标明命中的章节条款与 SLA 优先级，同步输出研发升级简报 / 客户处置回单 .docx 与工单回写 JSON。',
+      sampleFiles: [{ name: 'api-gateway-502-timeout_工单附带日志.log', size: '18.4 KB' }],
+      customUploadMock: { name: 'webhook-signature-401_客户上报请求轨迹.log', size: '24.2 KB' },
       samples: [
         {
-          label: '把示例 Q3 复盘纪要转成 7 页汇报 PPT',
+          label: '排查示例支付网关偶发 502 超时日志并生成处置单与回写 JSON',
           useSample: true,
-          prompt: '请阅读会话中已挂载的《2026_Q3业务复盘与Q4增长规划纪要.md》，提炼制作一套 7 页中文商务汇报 PPT（含封面、核心指标卡、渠道对比图、问题对照与 Q4 行动责任表），同时生成可下载编辑的 .pptx 文件与右侧在线翻页预览页。'
+          prompt: '请分析会话中已挂载的《api-gateway-502-timeout_工单附带日志.log》，运行 runbook-ticket-triage 技能包中的日志聚合脚本并检索《网关错误码 Runbook》，定位 502 激增根因、判定 SLA 级别，输出带手册条款引用的处置回单 .docx 与工单系统回写 JSON。'
         },
         {
-          label: '生成 2027 元旦新春双节营销与年会策划 PPT',
+          label: '按内部 Runbook 诊断客户 Webhook 回调验签 401 报错工单',
           useSample: false,
-          prompt: '请围绕「2027 元旦暨新春双节全域营销与年度表彰盛典策划」使用新春暖金红主题制作一套 7 页策划汇报 PPT（含量化目标卡、四阶段时间轴、预算分工表），同时输出可编辑 .pptx 与在线预览页。'
+          prompt: '企业客户提交工单称“升级 SDK 后接收 Webhook 回调连续报 401 Signature Mismatch”，请检索 runbook-ticket-triage 技能包中的《Webhook 接入常见坑（Gotchas）》与 SLA 表，生成分步排查回复单与知识库更新草稿。'
         }
       ],
-      deliverables: ['business-report-deck.pptx（可编辑源文件）', 'business-report-deck-preview.html']
+      followUpPlaceholder: '继续追问，例如：把本次连接池耗尽案例生成一条新的 Runbook 沉淀条目…',
+      deliverables: ['incident-triage-reply.docx（含手册条款引用）', 'ticket-escalation.json']
+    },
+    {
+      key: 'json-extractor',
+      industry: '供应链 / ERP 单据',
+      replicaOf: '80% 复刻 Extend AI',
+      title: '非标采购单据核验 Agent',
+      agentName: '供应商单据提取与校验引擎',
+      desc: '双栏解析非标发票或采购单，Python 硬核对税额加总输出入库 .json。',
+      meta: '★ 80% 复刻 Extend AI',
+      prime: true,
+      skillId: 'invoice-schema-validator',
+      skillTitle: '非标商业单据解析与算术/税号硬校验（invoice-schema-validator）',
+      skillAssets: [
+        'SKILL.md（版式自适应字段抽取 → Python 强制算术与税号复核 → 异常单拦截标明原因）',
+        'references/企业ERP采购入库标准Schema.json（必填字段、币种枚举与日期规范）',
+        'references/合格供应商名录与税率白名单.csv（沉淀各供应商专属计税与返点规则）',
+        'scripts/verify_invoice_math.py（逐行校验 单价×数量、税额容差 ≤0.02 元及重复单号拦截）'
+      ],
+      moatTip: '把贵司 ERP 的入库 JSON Schema 与合格供应商税号白名单放进技能包，即可告别“供应商一改 PDF 版式传统 RPA 就报错”的噩梦。',
+      agentDesc: '面向企业财务与供应链系统 API 集成，解析非标报价单/账单并通过 Python 硬校验行项目加总与税号，交付零差错入库 JSON。',
+      system: '你是一名企业级单据结构化提取与审计引擎，服务于下游 ERP / 财务系统自动入账。\n1. 提取供应商单据后，必须运行 invoice-schema-validator 中的 verify_invoice_math.py 核对每行「单价×数量」、税额与含税总额，以及供应商税号白名单；\n2. 全部通过则放行，发现分项加总不平或税率异常必须显式标记，同步输出标准入库 .json 与算术审计核对页。',
+      sampleFiles: [{ name: '供应商月度多SKU非标结算单_202612样本.pdf.txt', size: '3.2 KB' }],
+      customUploadMock: { name: '华东包材供应商_跨期阶梯报价与税票明细.md', size: '16.5 KB' },
+      samples: [
+        {
+          label: '提取示例供应商非标结算单并执行单价×数量+税额硬校验',
+          useSample: true,
+          prompt: '请解析会话中已挂载的《供应商月度多SKU非标结算单_202612样本.pdf.txt》，按企业入库 Schema 提取供应商税号、交期与全部 SKU 明细，运行 Python 算术校验脚本复核行小计与 13% 税额加总后，输出标准 erp-intake.json 与核对结果预览。'
+        },
+        {
+          label: '批量审计 3 份报销票据明细并拦截算术差错与超标单',
+          useSample: false,
+          prompt: '请模拟按企业财务入账 Schema 解析 3 笔供应商服务费账单（含 1 笔行项目加总多算 180 元的错账），运行算术与重复单校验脚本，输出带放行/拦截标记的标准 .json 与审计表。'
+        }
+      ],
+      followUpPlaceholder: '继续追问，例如：将该供应商的 0.05 元尾差容差规则写入白名单 / 补充不含税净额字段…',
+      deliverables: ['erp-intake.json（Schema + 算术校验通过）', 'invoice-math-audit.html']
     },
     {
       key: 'excel-reconcile',
-      title: 'Excel 自动对账',
-      agentName: 'Excel 自动对账助手',
-      desc: '核对两份账单明细，抓出漏单差错并导出活公式 .xlsx。',
-      meta: '自带双账单示例',
+      industry: '财税审计',
+      replicaOf: '80% 复刻 FloQast',
+      title: '财务双表自动勾稽 Agent',
+      agentName: '多源账单自动勾稽对账助手',
+      desc: '按渠道扣率双向勾稽总账与回款流水，抓漏单短款导出活公式 .xlsx。',
+      meta: '★ 80% 复刻 FloQast',
+      prime: true,
       skillId: 'excel-reconcile-model',
-      skillTitle: 'Excel 自动对账与活公式建模（excel-reconcile-model）',
-      agentDesc: '逐笔比对业务总账与渠道账单差异，输出带 SUMIF 活公式的三页签核对底稿与交互查账看板。',
-      system: '你是一名严谨的财务对账与表格建模助手，帮助财务和运营人员零误差完成跨表核对。\n1. 严禁大模型心算金额！必须调用挂载的 excel-reconcile-model 技能脚本逐笔勾稽；\n2. 输出含核对总览、差异异常明细（红黄高亮）、全量底稿三页签且带 Excel 活公式的 .xlsx（零公式错误校验）与交互查账看板。',
+      skillTitle: '多渠道账实勾稽与活公式底稿建模（excel-reconcile-model）',
+      skillAssets: [
+        'SKILL.md（严禁大模型心算 → Python 逐笔勾稽 → 写入 Excel 活公式并重算零错误校验）',
+        'references/各支付渠道手续费扣率与跨日结算容差表.csv（微信/支付宝/银联费率口径）',
+        'scripts/reconcile_and_check_formulas.py（双向比对漏单/短款并校验 0 处 #REF!/#VALUE!）',
+        'assets/财务月末关账三页签标准底稿母版.xlsx'
+      ],
+      moatTip: '沉淀公司各收款渠道的真实扣率、退款跨期规则与关账底稿样式，每月/每日财务对账无需再手工拉 VLOOKUP。',
+      agentDesc: '逐笔比对业务总账与支付/银行回款流水，输出带 SUMIF 活公式的三页签财务关账底稿与交互查账看板。',
+      system: '你是一名严谨的企业财务对账与表格建模助手，帮助财务和运营团队零误差完成账实核对。\n1. 严禁大模型心算金额！必须调用 excel-reconcile-model 技能脚本结合渠道费率口径逐笔勾稽；\n2. 输出含核对总览、差异异常明细（红黄高亮）、全量底稿三页签且带 Excel 活公式的 .xlsx（零公式错误校验）与交互查账看板。',
       sampleFiles: [
         { name: '订单系统总账_2026Q3抽样.csv', size: '1.8 KB' },
         { name: '支付渠道回款单_2026Q3抽样.csv', size: '1.6 KB' }
@@ -1353,116 +1579,124 @@
       customUploadMock: { name: '12月ERP订单总表_与微信结算单.xlsx', size: '142.0 KB' },
       samples: [
         {
-          label: '核对示例订单总账与渠道回款单抓出错账',
+          label: '核对示例订单总账与渠道回款单抓出短款与漏单',
           useSample: true,
-          prompt: '请核对会话中已挂载的《订单系统总账_2026Q3抽样.csv》与《支付渠道回款单_2026Q3抽样.csv》两份账单，逐笔比对系统应收净额与渠道实收净额，找出全部金额短款、渠道未回款与漏记掉单，输出含活公式的三页签 .xlsx 核对表与可视化差异看板。'
+          prompt: '请核对会话中已挂载的《订单系统总账_2026Q3抽样.csv》与《支付渠道回款单_2026Q3抽样.csv》两份账单，按渠道扣率口径逐笔比对应收净额与实收净额，找出全部短款、未回款与漏记掉单，输出含活公式的三页签 .xlsx 核对底稿与差异看板。'
         },
         {
-          label: '按支付渠道汇总应收实收与异常差异占比',
-          useSample: true,
-          prompt: '请核对会话中已挂载的《订单系统总账_2026Q3抽样.csv》与《支付渠道回款单_2026Q3抽样.csv》两份账单，重点按微信、支付宝、银联各渠道拆解实收总额与差额占比，输出活公式 .xlsx 底稿与渠道汇总看板。'
+          label: '生成一套多平台电商月末关账通用活公式 Excel 母版',
+          useSample: false,
+          prompt: '请直接生成一套适用于“ERP 订单表 vs 微信/支付宝/银联回款单”的三页签月末关账 Excel 活公式母版（含 SUMIFS 渠道汇总与异常高亮规则）并输出查账说明看板。'
         }
       ],
+      followUpPlaceholder: '继续追问，例如：按门店拆一页手续费差异表 / 标出超过 500 元的短款…',
       deliverables: ['q3-reconciliation.xlsx（43 处活公式零报错）', 'reconciliation-dashboard.html']
     },
     {
-      key: 'word-report',
-      title: '调研与方案 Word',
-      agentName: '正式方案与调研 Word 助手',
-      desc: '把零散笔记或调研资料，整理成标准排版的正式 .docx。',
-      meta: '自带示例笔记',
-      skillId: 'office-docx',
-      skillTitle: '正式方案与调研报告 Word 排版（office-docx）',
-      agentDesc: '面向业务、运营与咨询场景撰写正式立项方案與调研报告，直出标准中文三线表排版 .docx。',
-      system: '你是一名资深的商业咨询顾问与方案撰稿人，将原始素材整理为可直接呈报管理层的正式 Word 文档。\n1. 调用 office-docx 技能渲染标准微软雅黑多级标题、执行摘要导读框与三线对比表（禁止安装庞大 LaTeX）；\n2. 同步输出可编辑 .docx 与带左侧章节目录的在线阅读页。',
-      sampleFiles: [{ name: '新旗舰店三处候选铺位踩点原始记录.md', size: '3.1 KB' }],
-      customUploadMock: { name: '新园区食堂与配套商铺调研访谈速记.md', size: '12.4 KB' },
+      key: 'data-dashboard',
+      industry: '电商 / 零售 BI',
+      replicaOf: '80% 复刻 Julius AI',
+      title: '多渠道经营与投放诊断 Agent',
+      agentName: '经营数据清洗与异动分析助手',
+      desc: '脚本清洗跨平台脏明细表，精确核算毛利与 ROI 并标红亏损买量渠道。',
+      meta: '80% 复刻 Julius AI',
+      skillId: 'biz-data-dashboard',
+      skillTitle: '多源脏表清洗与经营异动归因看板（biz-data-dashboard）',
+      skillAssets: [
+        'SKILL.md（字段标准化清洗 → Python 精确核算净毛利/CAC/ROI → 异动归因拆解）',
+        'references/多渠道导出表字段映射与有效单剔除口径.json（统一各平台退单/赠品口径）',
+        'scripts/calc_kpi_variance.py（渠道/月份环比拆解与低效买量自动预警）'
+      ],
+      moatTip: '把各平台杂乱表头的映射关系与公司净毛利算法固化在技能里，彻底替代每周容易崩溃的手工 Excel 清洗流水线。',
+      agentDesc: '上传多渠道原始销售/投放 CSV，按企业统一口径清洗并精确核算毛利、CAC 与 ROI，输出筛选看板与活公式汇总表。',
+      system: '你是一名精通企业经营分析与数据清洗的分析顾问，所有字段清洗、毛利率、CAC 与 ROI 必须调用 Python 按口径脚本精确计算，同步产出支持筛选的交互看板网页与带活公式的渠道汇总 .xlsx。',
+      sampleFiles: [{ name: '2026下半年全渠道销售与投放经营明细.csv', size: '1.9 KB' }],
+      customUploadMock: { name: 'Q4各平台导出推广投放与成交原始表.csv', size: '28.5 KB' },
       samples: [
         {
-          label: '把示例新店踩点记录整理成正式立项 Word 报告',
+          label: '清洗示例四渠道销售投放表并生成 ROI 异动看板与汇总表',
           useSample: true,
-          prompt: '请阅读会话中已挂载的《新旗舰店三处候选铺位踩点原始记录.md》，精确测算各备选铺位的保底盈亏平衡月营收与预计回本周期，撰写正式选址立项评估报告，同时输出标准排版 .docx 文档与带章节目录导航的在线阅读页。'
+          prompt: '请读取会话中已挂载的《2026下半年全渠道销售与投放经营明细.csv》，按有效单口径清洗并精确核算各渠道营收、毛利率、CAC 与 ROI，生成支持筛选的交互看板网页及活公式汇总表，标出急需砍预算的亏损渠道。'
         },
         {
-          label: '撰写《元旦春节双节门店促销与会员复购执行方案》Word',
+          label: '生成 B2B SaaS 客户续费风险评分与渠道获客 ROI 看板',
           useSample: false,
-          prompt: '请围绕「2027 元旦春节双节门店促销与老会员储值复购专项」撰写一份正式业务执行方案书（含目标测算、活动机制、排期分工三线表及风控预案），输出标准排版 .docx 与带目录在线阅读页。'
+          prompt: '请按 B2B 软件业务口径构建一套含直营、伙伴与内容引流三路的月度营收、CAC 与续费健康度筛选看板网页，并导出带公式的 .xlsx 测算底稿。'
         }
       ],
-      deliverables: ['store-location-proposal.docx（标准三线表）', 'store-location-proposal-report.html']
+      followUpPlaceholder: '继续追问，例如：单独拆出亏损渠道的月度趋势 / 增加扣除退货后的净利率卡片…',
+      deliverables: ['business-kpi-dashboard.xlsx（活公式汇总）', 'business-kpi-dashboard.html']
     },
     {
       key: 'contract-audit',
-      title: '合同风险审查',
-      agentName: '合同风险排雷与修订助手',
-      desc: '排查合同吃亏条款，给出可复制的替换词与 .docx 意见书。',
-      meta: '自带待审合同',
+      industry: '法律合规',
+      replicaOf: '80% 复刻 Spellbook',
+      title: '合同红线审查 Agent',
+      agentName: '企业签约底线 Playbook 审阅助手',
+      desc: '对照法务签约底线表逐条标红黄绿风险，生成一键替换条文与 .docx。',
+      meta: '80% 复刻 Spellbook',
       skillId: 'contract-risk-audit',
-      skillTitle: '合同协议风险排雷与修订意见书（contract-risk-audit）',
-      agentDesc: '站在我方签约立场识别商务合同高危霸王条款，输出可直接复制替换的修改条文与 .docx 审查意见书。',
-      system: '你是一名企业法务与商务合同风控顾问，站在我方签约立场按「高危必改 / 谈判优化 / 常规提示」逐条分级排雷，每条必须附可直接复制发给对方的具体修订条文，同步输出 .docx 意见书与一键复制排雷看板。',
+      skillTitle: '企业法务 Playbook 合同偏离审查与修订（contract-risk-audit）',
+      skillAssets: [
+        'SKILL.md（逐条对照公司 Playbook → 红/黄/绿三级偏离判定 → 生成标准替换条文）',
+        'references/本公司采购与技术合作签约底线Playbook.md（赔偿上限、账期、知识产权与验收红线）',
+        'references/公司标准替换条文库.md（经法务审定的甲/乙方标准修订措辞）',
+        'assets/合同风险审查意见书标准三线表母版.docx'
+      ],
+      moatTip: '参考 Anthropic 官方 Legal 插件范式：把贵司法务的《谈判让步底线表》放进 references/，即可嵌入 OA 对全公司合同做秒级初审分流。',
+      agentDesc: '对照企业专属《签约底线 Playbook》对合同做红/黄/绿偏离分级，输出可一键复制的标准替换条文与 .docx 审查意见书。',
+      system: '你是一名严格执行企业《签约底线 Playbook》的法务风控顾问。对照技能包内的公司底线表逐条核查合同：触犯底线标「红灯必改」、在可谈区间标「黄灯谈判」、符合标准标「绿灯放行」，每处红黄灯必须附公司标准替换条文，同步输出 .docx 意见书与排雷看板。',
       sampleFiles: [{ name: '企业软件定制开发与年度维保采购合同_待审草稿.md', size: '2.9 KB' }],
-      customUploadMock: { name: '年度办公场地租赁补充协议_待签版.docx', size: '46.2 KB' },
+      customUploadMock: { name: '年度数据接口采购与保密补充协议_待签版.docx', size: '46.2 KB' },
       samples: [
         {
-          label: '审查示例软件采购合同霸王条款并生成修订意见书',
+          label: '对照内置《公司采购签约底线表》审查示例软件合同并出修订词',
           useSample: true,
-          prompt: '请站在甲方（委托采购方）立场，逐条审查会话中已挂载的《企业软件定制开发与年度维保采购合同_待审草稿.md》，揪出付款与交付脱节、默示自动验收、知识产权归乙方等风险点，起草可直接复制的替换条款，输出 .docx 正式审查意见书与排雷看板。'
+          prompt: '请严格对照 contract-risk-audit 技能包内的《本公司采购签约底线 Playbook》，逐条审查会话中已挂载的《企业软件定制开发与年度维保采购合同_待审草稿.md》，按红灯触线/黄灯可谈/绿灯合规分级，输出公司标准替换条文与 .docx 审查意见书。'
         },
         {
-          label: '生成商铺租赁合同承租方签约排雷清单与保护条款',
+          label: '按 NDA 保密协议快速分流标准对外部保密条款做红黄绿预审',
           useSample: false,
-          prompt: '我方准备签约承租一处商场铺位（租期 3 年），请梳理标准租约最容易坑承租方的 5 类高危条款，给出我方标准修订替换条文并输出 .docx 意见书与交互排雷看板。'
+          prompt: '请按技能包中的《企业双向 NDA 标准审查清单》（保密期 3 年、含独立研发豁免、禁单方无限连带赔偿），生成一份典型不对等 NDA 的红黄绿分级预审报告 .docx 与替换条文看板。'
         }
       ],
-      deliverables: ['contract-risk-review.docx（审查意见书）', 'contract-risk-review-audit.html']
+      followUpPlaceholder: '继续追问，例如：把赔偿上限底线改为合同总额 100% 重审 / 补充源码托管条款…',
+      deliverables: ['contract-playbook-review.docx（审查意见书）', 'contract-playbook-audit.html']
     },
     {
-      key: 'web-showcase',
-      title: '产品宣传与报价页',
-      agentName: '产品宣传与互动落地页助手',
-      desc: '输入产品卖点或活动方案，生成带实时算价器的宣传网页。',
-      meta: '内置交互算价器',
-      skillId: 'web-showcase-design',
-      skillTitle: '商业宣传与互动报价落地页设计（web-showcase-design）',
-      agentDesc: '面向市场与销售快速生成带实时报价/团购测算器且零外部死链的高颜值单页商业落地页。',
-      system: '你是一名兼具商业转化思维与现代审美的前端设计师，按行业选用克制高级色板，交付零外部慢 CDN 依赖的单文件 HTML，内置可实时交互计算的报价估算器或阶梯团购试算器。',
-      sampleFiles: [],
-      customUploadMock: { name: '产品核心参数与阶梯批发价目表.csv', size: '4.2 KB' },
+      key: 'ppt-deck',
+      industry: '企服 / 咨询交付',
+      replicaOf: '80% 复刻 Gamma',
+      title: '商业尽调与 QBR 汇报 Agent',
+      agentName: '企业母版汇报 PPT 生成引擎',
+      desc: '套用企业 VI 配色母版，把业务纪要或客户数据排成 16:9 可编辑 .pptx。',
+      meta: '80% 复刻 Gamma',
+      skillId: 'office-pptx',
+      skillTitle: '企业品牌母版 16:9 汇报 PPT 排版引擎（office-pptx）',
+      skillAssets: [
+        'SKILL.md（先定金字塔结论骨架 → 匹配母版版式（指标卡/图表/时间轴） → 视觉防溢出校验）',
+        'assets/企业标准品牌色与字体母版配置.json（支持替换为企业自有 VI 色板与 Logo 规范）',
+        'scripts/build_editable_pptx.py（生成原生可编辑文本框与矢量图表，拒绝整页贴死图片）'
+      ],
+      moatTip: '既可固化部门周/季度 QBR 汇报母版每周复用，也可作为后台文档导出引擎通过 API 为业务系统一键生成客户汇报 .pptx。',
+      agentDesc: '套用企业 VI 配色与版式母版，将业务纪要或经营数据自动排版为原生可编辑 16:9 .pptx 幻灯片。',
+      system: '你是一名企业商务演示文稿策划与排版引擎，交付原生可编辑 16:9 .pptx 文件。\n1. 调用 office-pptx 技能包按企业母版色板组合封面、核心指标大卡、渠道图表、问题对照与行动责任表；\n2. 同步产出可编辑 .pptx 与在线翻页放映页，回复中不暴露内部容器路径。',
+      sampleFiles: [{ name: '2026_Q3业务复盘与Q4增长规划纪要.md', size: '2.4 KB' }],
+      customUploadMock: { name: '大客户季度经营回顾（QBR）数据与续约要点.docx', size: '38.6 KB' },
       samples: [
         {
-          label: '生成智能升降办公桌产品页（含规格与团购报价器）',
-          useSample: false,
-          prompt: '请为现代办公家具示例品牌「云舒工位 · 智能电动升降办公桌」生成一页产品宣传与企业采购实时报价落地页：突出双电机静音升降与 5 年质保卖点，并内置「工位规格与企业团购实时报价器」（支持切换桌面宽度与拖动采购套数享满 10 套 88 折）。'
+          label: '把示例 Q3 业务复盘纪要排成 7 页企业母版汇报 PPT',
+          useSample: true,
+          prompt: '请阅读会话中已挂载的《2026_Q3业务复盘与Q4增长规划纪要.md》，按企业深蓝商务母版制作一套 7 页汇报 PPT（含封面、核心指标卡、渠道对比图、问题对照与 Q4 行动责任表），同时生成可编辑 .pptx 与右侧 16:9 在线翻页预览。'
         },
         {
-          label: '生成元旦新春企业礼盒团购落地页（含阶梯折扣试算器）',
+          label: '生成大客户季度价值回顾（QBR）与续约方案 16:9 汇报 PPT',
           useSample: false,
-          prompt: '请采用宣纸暖白与绛红烫金配色，为茶礼示例品牌制作 2027 元旦春节企业团购落地页，内置「团购盒数阶梯折扣试算器」（满 30 盒 9 折、满 100 盒 82 折免费烫金 Logo）。'
+          prompt: '请按企业客户成功 QBR 标准结构（上线使用率、SLA 达标率、本季节省工时 ROI 测算与下季扩展路线图），生成一套 6 页可编辑 .pptx 与在线放映预览。'
         }
       ],
-      deliverables: ['index.html（自包含互动报价落地页）']
-    },
-    {
-      key: 'data-dashboard',
-      title: '经营数据图表看板',
-      agentName: '经营数据分析与看板助手',
-      desc: '上传销售或投放表格，自动核算 ROI 并生成交互图表看板。',
-      meta: '自带示例销售表',
-      skillId: 'biz-data-dashboard',
-      skillTitle: '经营数据核算与交互图表看板（biz-data-dashboard）',
-      agentDesc: '上传业务 CSV/Excel 自动完成 ROI、CAC 与毛利 Python 精确核算，输出多维筛选图表看板与活公式汇总表。',
-      system: '你是一名精通经营财务分析与商业可视化的分析顾问，所有求和、毛利率、CAC 与 ROI 必须调用 Python 精确计算，同步产出支持月份/产品线筛选的原生 SVG 交互看板网页与带活公式的渠道汇总 .xlsx。',
-      sampleFiles: [{ name: '2026下半年全渠道销售与投放经营明细.csv', size: '1.9 KB' }],
-      customUploadMock: { name: 'Q4各门店推广投放与成交明细表.csv', size: '28.5 KB' },
-      samples: [
-        {
-          label: '分析示例四渠道销售投放表生成 ROI 交互看板与汇总表',
-          useSample: true,
-          prompt: '请读取会话中已挂载的《2026下半年全渠道销售与投放经营明细.csv》，精确核算各渠道与月份的营收、毛利率、CAC 与 ROI，生成支持筛选的交互式经营看板网页及活公式汇总表，并指出哪个低效渠道急需缩减预算。'
-        }
-      ],
-      deliverables: ['business-kpi-dashboard.html', 'business-kpi-dashboard.xlsx']
+      followUpPlaceholder: '继续追问，例如：套用科技青灰品牌色板重排 / 在第 3 页补一张 ROI 测算表…',
+      deliverables: ['executive-qbr-deck.pptx（原生可编辑源文件）', 'executive-qbr-preview.html']
     }
   ];
 
@@ -1474,8 +1708,8 @@
     meta: '默认云环境',
     skillId: '',
     skillTitle: '',
-    agentDesc: '通用业务与办公交付智能体。',
-    system: '你是一个可靠的业务与办公助手，可以检索资料、运用云端工具精准处理表格与文档，并生成可直接预览或下载的成品文件。',
+    agentDesc: '通用业务与企业自动化交付智能体。',
+    system: '你是一个可靠的云端沙箱智能体，可以运用内置脚本工具精准处理表格、文档与结构化数据，并生成可直接预览或下载的交付文件。',
     sampleFiles: [],
     customUploadMock: { name: '项目周会讨论原始记录.md', size: '5.1 KB' },
     samples: [
@@ -1485,6 +1719,7 @@
         prompt: '请帮我设计并生成一页包含核心指标卡片、本周重点任务进度筛选与新增待办交互的团队工作台单页 HTML。'
       }
     ],
+    followUpPlaceholder: '继续追问，例如：增加按负责人筛选按钮 / 导出本周待办 CSV 清单…',
     deliverables: ['team-weekly-workspace.html']
   };
 
@@ -1495,14 +1730,14 @@
     if (key === 'excel-reconcile') {
       return `<svg viewBox="0 0 360 156"><rect width="360" height="156" fill="#f3fbf6"/><g transform="translate(20,16)"><rect width="132" height="94" rx="8" fill="#fff" stroke="#cbd5e1"/><rect width="132" height="20" rx="8" fill="#15803d"/><text x="14" y="13.5" font-size="8.8" font-weight="800" fill="#fff">X  订单总账</text><rect x="1" y="20" width="130" height="12" fill="#f1f5f9"/><text x="34" y="29" text-anchor="middle" font-size="7.5" fill="#64748b">A</text><text x="98" y="29" text-anchor="middle" font-size="7.5" fill="#64748b">B</text><line x1="66" y1="20" x2="66" y2="93" stroke="#e2e8f0"/><rect x="12" y="40" width="40" height="5" rx="2.5" fill="#cbd5e1"/><text x="98" y="45.5" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">¥11,928</text><rect x="2" y="53" width="128" height="19" fill="#fff7ed"/><rect x="12" y="60" width="40" height="5" rx="2.5" fill="#fdba74"/><text x="98" y="66" text-anchor="middle" font-size="9" font-weight="800" fill="#c2410c">¥25,844</text><rect x="12" y="80" width="36" height="5" rx="2.5" fill="#cbd5e1"/><text x="98" y="85.5" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">¥8,400</text></g><g transform="translate(208,16)"><rect width="132" height="94" rx="8" fill="#fff" stroke="#cbd5e1"/><rect width="132" height="20" rx="8" fill="#0f766e"/><text x="14" y="13.5" font-size="8.8" font-weight="800" fill="#fff">X  渠道回款单</text><rect x="1" y="20" width="130" height="12" fill="#f1f5f9"/><text x="34" y="29" text-anchor="middle" font-size="7.5" fill="#64748b">A</text><text x="98" y="29" text-anchor="middle" font-size="7.5" fill="#64748b">B</text><line x1="66" y1="20" x2="66" y2="93" stroke="#e2e8f0"/><rect x="12" y="40" width="40" height="5" rx="2.5" fill="#cbd5e1"/><text x="98" y="45.5" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">¥11,928</text><rect x="2" y="53" width="128" height="19" fill="#fef2f2"/><rect x="12" y="60" width="40" height="5" rx="2.5" fill="#fca5a5"/><text x="98" y="66" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">¥25,524</text><rect x="12" y="80" width="36" height="5" rx="2.5" fill="#cbd5e1"/><text x="98" y="85.5" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">¥8,400</text></g><line x1="152" y1="58" x2="208" y2="58" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="3 2.5"/><line x1="152" y1="79" x2="208" y2="79" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="3 2.5"/><g transform="translate(180,63)"><circle r="16" fill="#fff" stroke="#16a34a" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">⇄</text></g><g transform="translate(56,119)"><rect width="248" height="24" rx="12" fill="#fff" stroke="#bbf7d0"/><text x="20" y="15.5" font-size="9.5" font-weight="700" fill="#15803d">✓ 2 笔平账</text><line x1="94" y1="5" x2="94" y2="19" stroke="#e2e8f0"/><text x="108" y="15.5" font-size="9.5" font-weight="700" fill="#dc2626">⚠ 抓出差额 -¥320</text></g></svg>`;
     }
-    if (key === 'word-report') {
-      return `<svg viewBox="0 0 360 156"><rect width="360" height="156" fill="#f3f7fe"/><g transform="translate(20,38) rotate(-3)"><rect width="84" height="78" rx="7" fill="#fffbeb" stroke="#fde68a"/><text x="10" y="19" font-size="8.5" font-weight="700" fill="#92400e">零散调研笔记</text><circle cx="13" cy="32" r="2" fill="#f59e0b"/><rect x="20" y="30" width="52" height="4" rx="2" fill="#f59e0b" opacity="0.45"/><circle cx="13" cy="45" r="2" fill="#f59e0b"/><rect x="20" y="43" width="42" height="4" rx="2" fill="#f59e0b" opacity="0.35"/><circle cx="13" cy="58" r="2" fill="#f59e0b"/><rect x="20" y="56" width="48" height="4" rx="2" fill="#f59e0b" opacity="0.35"/></g><line x1="104" y1="78" x2="132" y2="78" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="3 2.5"/><g transform="translate(118,78)"><circle r="13" fill="#fff" stroke="#2563eb" stroke-width="1.8"/><text y="3.8" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">→</text></g><g transform="translate(136,14)"><rect width="204" height="128" rx="9" fill="#fff" stroke="#cbd5e1"/><rect width="204" height="21" rx="9" fill="#f5f8ff"/><rect x="10" y="4" width="13" height="13" rx="3.5" fill="#1d4ed8"/><text x="16.5" y="13.5" text-anchor="middle" font-size="8.8" font-weight="800" fill="#fff">W</text><text x="28" y="14" font-size="9" font-weight="700" fill="#1e3a8a">正式立项方案.docx</text><text x="14" y="38" font-size="9.8" font-weight="800" fill="#0f172a">一、选址评估与回本测算</text><rect x="14" y="45" width="176" height="24" rx="4.5" fill="#eff6ff"/><rect x="14" y="45" width="3" height="24" rx="1.5" fill="#2563eb"/><text x="23" y="56" font-size="8.2" font-weight="700" fill="#1e40af">建议结论：优先签约 A 铺（11 个月回本）</text><line x1="14" y1="77" x2="190" y2="77" stroke="#0f172a" stroke-width="1.3"/><text x="18" y="86.5" font-size="7.5" font-weight="700" fill="#475569">候选方案</text><text x="86" y="86.5" font-size="7.5" font-weight="700" fill="#475569">月综合成本</text><text x="148" y="86.5" font-size="7.5" font-weight="700" fill="#475569">评估结论</text><line x1="14" y1="90" x2="190" y2="90" stroke="#cbd5e1"/><rect x="18" y="96" width="44" height="4" rx="2" fill="#64748b"/><text x="86" y="101" font-size="8" font-weight="700" fill="#1e293b">¥6.8万</text><rect x="146" y="93" width="38" height="12" rx="6" fill="#dcfce7"/><text x="165" y="101.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#15803d">首选 ✓</text><line x1="14" y1="118" x2="190" y2="118" stroke="#0f172a" stroke-width="1.2"/></g></svg>`;
-    }
     if (key === 'contract-audit') {
       return `<svg viewBox="0 0 360 156"><rect width="360" height="156" fill="#fbf4f5"/><g transform="translate(22,14)"><rect width="184" height="128" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="92" y="21" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">采购合作合同</text><line x1="20" y1="27" x2="164" y2="27" stroke="#cbd5e1"/><rect x="18" y="38" width="146" height="4" rx="2" fill="#cbd5e1"/><rect x="14" y="55" width="156" height="29" rx="5.5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/><rect x="20" y="60" width="44" height="11" rx="5.5" fill="#dc2626"/><text x="42" y="67.8" text-anchor="middle" font-size="7.2" font-weight="700" fill="#fff">⚠ 霸王条款</text><text x="70" y="68" font-size="8" font-weight="700" fill="#991b1b">产权归乙方 · 默示验收</text><rect x="18" y="95" width="128" height="4" rx="2" fill="#e2e8f0"/><g transform="translate(148,105) rotate(-14)" opacity="0.32"><circle r="14" fill="none" stroke="#dc2626" stroke-width="1.8"/><text y="3" text-anchor="middle" font-size="7.2" font-weight="800" fill="#dc2626">合同章</text></g></g><line x1="194" y1="84" x2="218" y2="84" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2"/><g transform="translate(190,84)"><circle r="11" fill="#fff" stroke="#dc2626" stroke-width="2.2"/><circle r="5.5" fill="#fee2e2"/><line x1="8" y1="8" x2="14" y2="14" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(216,36)"><rect width="124" height="86" rx="8" fill="#fff" stroke="#93c5fd" stroke-width="1.3"/><rect width="124" height="22" rx="8" fill="#2563eb"/><text x="12" y="14.5" font-size="8.8" font-weight="700" fill="#fff">✓ 建议替换条文</text><text x="12" y="37" font-size="8.2" font-weight="700" fill="#1e3a8a">产权自产生归我方所有</text><text x="12" y="49" font-size="8" fill="#475569">15 工作日书面盖章验收</text><rect x="12" y="61" width="100" height="16" rx="5" fill="#eff6ff" stroke="#bfdbfe"/><text x="62" y="71.8" text-anchor="middle" font-size="8" font-weight="700" fill="#1d4ed8">一键复制修改词</text></g></svg>`;
     }
-    if (key === 'web-showcase') {
-      return `<svg viewBox="0 0 360 156"><rect width="360" height="156" fill="#f7f5f0"/><g transform="translate(24,14)"><rect width="312" height="128" rx="9" fill="#fff" stroke="#dbe3ef"/><rect width="312" height="20" rx="9" fill="#f8fafc"/><circle cx="13" cy="10" r="2.6" fill="#f87171"/><circle cx="22" cy="10" r="2.6" fill="#fbbf24"/><circle cx="31" cy="10" r="2.6" fill="#34d399"/><text x="156" y="13" text-anchor="middle" font-size="7.5" fill="#64748b">brand-showcase.html</text><g transform="translate(10,27)"><rect width="176" height="91" rx="7" fill="#1e3a8a"/><text x="12" y="21" font-size="7.2" font-weight="700" fill="#fde68a">产品宣传官网</text><text x="12" y="39" font-size="10.5" font-weight="800" fill="#fff">智能升降办公桌</text><text x="12" y="52" font-size="7.6" fill="#bfdbfe">双电机静音 · 企业工位定制</text><rect x="12" y="64" width="64" height="17" rx="5" fill="#d97706"/><text x="44" y="75.2" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">预约体验 →</text><g transform="translate(116,18)"><rect x="14" y="4" width="24" height="16" rx="2" fill="#1e40af" stroke="#93c5fd" stroke-width="1.2"/><rect x="3" y="26" width="46" height="4.5" rx="2" fill="#fcd34d"/><line x1="11" y1="30.5" x2="11" y2="56" stroke="#93c5fd" stroke-width="2.2"/><line x1="41" y1="30.5" x2="41" y2="56" stroke="#93c5fd" stroke-width="2.2"/></g></g><g transform="translate(194,27)"><rect width="108" height="91" rx="7" fill="#fffaf5" stroke="#fed7aa"/><text x="10" y="16" font-size="8.8" font-weight="800" fill="#7c2d12">实时报价计算器</text><text x="10" y="30" font-size="7.5" fill="#9a3412">桌宽 1.6m · 10 套团购</text><rect x="10" y="36" width="88" height="4" rx="2" fill="#fed7aa"/><rect x="10" y="36" width="56" height="4" rx="2" fill="#ea580c"/><circle cx="66" cy="38" r="4.5" fill="#fff" stroke="#ea580c" stroke-width="2"/><rect x="10" y="62" width="88" height="21" rx="5" fill="#fff" stroke="#fdba74"/><text x="54" y="76.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="#c2410c">¥21,800</text></g></g></svg>`;
+    if (key === 'json-extractor') {
+      return `<svg viewBox="0 0 360 156"><rect width="360" height="156" fill="#f3f5fb"/><g transform="translate(18,16)"><rect width="126" height="124" rx="8" fill="#fff" stroke="#cbd5e1"/><rect width="126" height="20" rx="8" fill="#e2e8f0"/><text x="12" y="13.5" font-size="8.5" font-weight="700" fill="#334155">非标采购报价单</text><rect x="12" y="30" width="64" height="5" rx="2" fill="#94a3b8"/><rect x="12" y="41" width="102" height="18" rx="4" fill="#eff6ff" stroke="#bfdbfe"/><text x="18" y="53" font-size="8" font-weight="700" fill="#1d4ed8">PO-202612-089</text><line x1="12" y1="68" x2="114" y2="68" stroke="#cbd5e1"/><text x="14" y="80" font-size="7.8" fill="#475569">伺服模组 ×4</text><text x="80" y="80" font-size="8" font-weight="700" fill="#0f172a">¥48,000</text><text x="14" y="94" font-size="7.8" fill="#475569">温控单元 ×2</text><text x="80" y="94" font-size="8" font-weight="700" fill="#0f172a">¥16,800</text><rect x="12" y="104" width="102" height="14" rx="4" fill="#f0fdf4"/><text x="63" y="114" text-anchor="middle" font-size="7.8" font-weight="700" fill="#15803d">含税合计 ¥64,800</text></g><line x1="144" y1="78" x2="180" y2="78" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="3 2"/><g transform="translate(162,78)"><circle r="13" fill="#2563eb"/><text y="3.8" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">{ }</text></g><g transform="translate(180,16)"><rect width="162" height="124" rx="8" fill="#0f172a" stroke="#334155"/><rect width="162" height="21" rx="8" fill="#1e293b"/><text x="10" y="14" font-size="8" font-family="monospace" fill="#93c5fd">extracted-order.json</text><rect x="106" y="4.5" width="48" height="12" rx="6" fill="#14532d"/><text x="130" y="13" text-anchor="middle" font-size="7.2" font-weight="700" fill="#86efac">Schema ✓</text><text x="12" y="37" font-size="8.2" font-family="monospace" fill="#38bdf8">"order_no": "PO-202612",</text><text x="12" y="51" font-size="8.2" font-family="monospace" fill="#a7f3d0">"tax_rate": 0.13,</text><text x="12" y="65" font-size="8.2" font-family="monospace" fill="#fcd34d">"items": [ { "qty": 4 },</text><text x="12" y="79" font-size="8.2" font-family="monospace" fill="#fcd34d">           { "qty": 2 } ],</text><text x="12" y="93" font-size="8.2" font-family="monospace" fill="#f472b6">"total_cny": 64800.00</text><rect x="12" y="103" width="138" height="14" rx="4" fill="#1e3a8a"/><text x="81" y="112.8" text-anchor="middle" font-size="7.5" font-weight="700" fill="#dbeafe">✓ 分项加总 100% 校验一致</text></g></svg>`;
+    }
+    if (key === 'sop-responder') {
+      return `<svg viewBox="0 0 360 156"><rect width="360" height="156" fill="#f5f3ff"/><g transform="translate(18,16)"><rect width="128" height="56" rx="8" fill="#0f172a"/><rect x="10" y="9" width="54" height="12" rx="6" fill="#7f1d1d"/><text x="37" y="17.8" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fecaca">502 日志</text><text x="10" y="34" font-size="8.2" font-family="monospace" font-weight="700" fill="#f8fafc">upstream timeout</text><text x="10" y="46" font-size="7.4" font-family="monospace" fill="#94a3b8">pool_exhausted (128/128)</text><rect y="66" width="128" height="58" rx="8" fill="#eef2ff" stroke="#c7d2fe"/><text x="10" y="83" font-size="8.2" font-weight="800" fill="#3730a3">📦 团队排障 Runbook</text><text x="10" y="97" font-size="7.5" fill="#4338ca">· 网关错误码字典 (§2.3)</text><text x="10" y="110" font-size="7.5" fill="#4338ca">· SLA 定级与日志聚合脚本</text></g><line x1="148" y1="78" x2="182" y2="78" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="3 2"/><g transform="translate(165,78)"><circle r="12" fill="#fff" stroke="#4f46e5" stroke-width="2"/><text y="3.8" text-anchor="middle" font-size="10" font-weight="800" fill="#4f46e5">→</text></g><g transform="translate(184,16)"><rect width="158" height="124" rx="8" fill="#fff" stroke="#cbd5e1"/><rect width="158" height="21" rx="8" fill="#4338ca"/><text x="11" y="14" font-size="8.5" font-weight="700" fill="#fff">✓ 根因定位 + 处置回单</text><rect x="10" y="29" width="138" height="22" rx="4.5" fill="#eef2ff"/><text x="15" y="43" font-size="7.6" font-weight="700" fill="#3730a3">命中 §2.3 · SLA P1 级工单</text><text x="10" y="66" font-size="8.1" font-weight="700" fill="#0f172a">1. 定位连接池未释放泄漏</text><text x="10" y="80" font-size="8.1" font-weight="700" fill="#0f172a">2. 输出回单与知识库新条目</text><rect x="10" y="95" width="138" height="18" rx="5" fill="#f0fdf4" stroke="#bbf7d0"/><text x="79" y="106.8" text-anchor="middle" font-size="7.6" font-weight="700" fill="#15803d">越用越准 · 团队经验沉淀</text></g></svg>`;
     }
     return `<svg viewBox="0 0 360 156"><rect width="360" height="156" fill="#f1f7fc"/><g transform="translate(24,14)"><rect width="312" height="128" rx="9" fill="#fff" stroke="#dbe3ef"/><rect width="312" height="21" rx="9" fill="#f8fafc"/><text x="14" y="14" font-size="9" font-weight="700" fill="#0f172a">全渠道经营 ROI 看板</text><rect x="242" y="5" width="60" height="11" rx="5.5" fill="#e0f2fe"/><text x="272" y="13" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0369a1">多维筛选 ▾</text><rect x="12" y="29" width="96" height="41" rx="6" fill="#f8fafc" stroke="#e2e8f0"/><text x="20" y="42" font-size="7.8" fill="#64748b">总销售营收</text><text x="20" y="60" font-size="13" font-weight="800" fill="#0f172a">¥304.8万</text><rect x="12" y="76" width="96" height="42" rx="6" fill="#f0fdf4" stroke="#bbf7d0"/><text x="20" y="89" font-size="7.8" fill="#15803d">投入产出 ROI</text><text x="20" y="108" font-size="13.5" font-weight="800" fill="#15803d">8.04x ↑</text><rect x="116" y="29" width="184" height="89" rx="6" fill="#f8fafd" stroke="#e2e8f0"/><rect x="138" y="66" width="11" height="24" rx="2" fill="#93c5fd"/><rect x="151" y="73" width="11" height="17" rx="2" fill="#2dd4bf"/><rect x="182" y="54" width="11" height="36" rx="2" fill="#60a5fa"/><rect x="195" y="64" width="11" height="26" rx="2" fill="#14b8a6"/><rect x="226" y="44" width="11" height="46" rx="2" fill="#3b82f6"/><rect x="239" y="55" width="11" height="35" rx="2" fill="#0d9488"/><polyline points="144,60 188,48 232,38" fill="none" stroke="#f59e0b" stroke-width="2"/><rect x="128" y="96" width="160" height="16" rx="8" fill="#fff1f2"/><text x="208" y="106.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#be123c">⚠ 自动标出 1 个低效亏损渠道</text></g></svg>`;
   }
@@ -1516,22 +1751,27 @@
     // Final interactive flow: 'home' | 'step1' | 'step2' | 'step3' | 'workspace'
     screen: 'home',
     maxStep: 1,
-    tpl: TEMPLATES[1],
+    tpl: TEMPLATES[0],
     agentName: '',
     model: 'deepseek/deepseek-v4-pro-0813',
     agentDesc: '',
     system: '',
+    activeSkillTitle: '',
+    showSkillFiles: true,
     advStep1Open: false,
     envMode: 'reuse',
+    envNetMode: 'unrestricted',
     files: [],
     initialMessage: '',
     advStep3Open: false,
     chatExtra: [],
+    apiLang: 'curl',
     // Deliverable interactive state
     xlsTab: 'diff',
     pptSlide: 1,
-    deskWidth: 160,
-    deskSets: 10
+    jsonView: 'json',
+    sopView: 'reply',
+    dashFilter: 'all'
   };
 
   function formatMentions(names) {
@@ -1542,55 +1782,56 @@
 
   function syncPromptFiles(msg, prevNames, nextNames) {
     if (!msg.trim()) return msg;
-    const placeholder = '会话中上传的文件';
-    if (nextNames.length > 0 && msg.includes(placeholder)) {
-      return msg.replace(placeholder, `会话中已挂载的${formatMentions(nextNames)}`);
+    if (nextNames.length === 0) {
+      const noFileSample = (state.tpl.samples || []).find(s => s.useSample === false);
+      if (noFileSample) return noFileSample.prompt;
+      return `请围绕「${state.tpl.title}」标准业务规范，直接生成一套示例分析结果与可下载文件。`;
     }
-    if (!prevNames.length) return msg;
+    if (!prevNames.length) {
+      return `请基于会话中已挂载的${formatMentions(nextNames)}，${msg.replace(/^请/, '')}`;
+    }
     const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const alt = prevNames.map(n => `《${esc(n)}》`).join('|');
     const groupRe = new RegExp(`(?:${alt})(?:[、与和及\\s]*(?:${alt}))*(?:两份账单|两份文件)?`);
-    if (nextNames.length === 0) {
-      const prefixRe = new RegExp(`(?:会话中)?已挂载的(?:${alt})(?:[、与和及\\s]*(?:${alt}))*(?:两份账单|两份文件)?`);
-      if (prefixRe.test(msg)) return msg.replace(prefixRe, placeholder);
-      return msg.replace(groupRe, placeholder);
+    if (groupRe.test(msg)) {
+      return msg.replace(groupRe, formatMentions(nextNames));
     }
-    return msg.replace(groupRe, formatMentions(nextNames));
+    return `请处理会话中已挂载的${formatMentions(nextNames)}，按当前智能体规范输出在线预览与可下载成品文件。`;
   }
 
-  /* ==================== 4. 动态折线标注定义（按当前屏幕实时切换！） ==================== */
+  /* ==================== 4. 动态折线标注定义（按当前屏幕实时切换，严防交叉横穿） ==================== */
   const SCREEN_ANNOTATIONS = {
     home: {
       left: [
         {
           id: 'h-L1',
           target: '#tgt-home-title',
-          title: '① 首屏直铺成品场景墙，不摆双对话框',
-          doText: '参考 Kimi 直接展示 6 个零外部授权、靠云沙箱算准账出文件的业务场景，0.5 秒看懂价值。',
-          dontText: '不照搬首屏 AI 构建对话框（避免构建聊天框与试跑聊天框双框打架，也免去等大模型生成表单的延迟）。'
+          title: '① 打开直接选场景，不摆双聊天框',
+          doText: '首屏直接铺 6 个带结果画面的卡片，点开配齐默认参数就能跑，10 秒看懂云沙箱智能体能干什么。',
+          dontText: '不在首屏再叠一个“对话创建智能体”输入框，避免和后续正式会话聊天框混淆，也不用干等模型生成配置。'
         },
         {
           id: 'h-L2',
           target: '#tgt-card-0',
-          title: '② 具象软件动作缩略图 + 22 字短句',
-          doText: '用左侧幻灯片栏、双表 ⇄ 对账、合同公章放大镜传达场景动作，描述严格压在 1 行半以内。',
-          dontText: '不在小图里塞上百个蚂蚁小字，也不画毫无场景特征的纯灰线占位条。'
+          title: '② 瞄准商业化 Agent 所在黄金行业，做「80% 神似复刻」',
+          doText: '每张卡带明确行业标签，基于 AgentAPI 开箱复刻 Intercom Fin / Extend / FloQast 等成熟商业应用 80% 核心工作台。',
+          dontText: '不走改简历、写周报等无行业属性的散户小玩具路线——做商业化行业软件的团队才是我们真正的付费目标客户。'
         }
       ],
       right: [
         {
           id: 'h-R1',
           target: '#tgt-blank-btn',
-          title: '③ 右上角固定保留七牛蓝「从空白创建」',
-          doText: '照顾有明确目标的开发者随时从空白起步，按钮配色与七牛控制台全站主按钮统一。',
-          dontText: '不再用「放弃草稿 / 继续未完成的创建」顶掉新建入口（3 步全带默认值，无需首页草稿箱）。'
+          title: '③ 右上角固定保留「从空白创建」',
+          doText: '有定制目标的开发者随时从空白起步，同样默认填好可用模型与云沙箱，不用从全空表单手敲。',
+          dontText: '不再用“继续上次草稿 / 放弃草稿”顶掉新建按钮——全预填向导 5 秒就能点完，无需维护草稿箱。'
         },
         {
           id: 'h-R2',
-          target: '#tgt-card-1',
-          title: '④ 避开伪需求与缺牌照数据源场景',
-          doText: '主打双账单核对出活公式 Excel、算 ROI 看板等“免费聊天框心算必错、沙箱跑脚本才准”的硬场景。',
-          dontText: '不上写周报/翻译等轻文案卡，也不碰缺 Wind 牌照接口的金融投研或海外 Slack/Linear 串联卡。'
+          target: '#tgt-card-2',
+          title: '④ 客户改完剩下 20% 私有规则即可接 API 上线赚钱',
+          doText: '官方预置好行业技能包与样本，客户 1 分钟验完 80% 同款效果，换成自家规则即可通过 /v1 API 接进商业系统。',
+          dontText: '既剥掉 Claude 前 6 张卡的海外 SaaS 登录门槛，也避开 Kimi 需付费购买同花顺/Wind 牌照的股票投研坑。'
         }
       ]
     },
@@ -1598,26 +1839,26 @@
       left: [
         {
           id: 's1-L1',
-          target: '#tgt-s1-model',
-          title: '① 静默匹配可用模型与引擎，零黄框惊吓',
-          doText: '点开模板即根据当前账号可用 Key 自动选好引擎与推荐模型，连点下一步即可通过。',
-          dontText: '改变线上“模型默认留空必报错”及“先弹无匹配 Key 黄框吓唬用户”的前后矛盾。'
+          target: '#tgt-s1-toprow',
+          title: '① 对齐 Kimi/百炼保留极简 3 步全预填确认',
+          doText: '名称与可用模型自动填好，连点 3 下 5 秒即过，同时让技术团队清楚看见「智能体 → 云沙箱 → 会话」三层资源怎么绑定。',
+          dontText: '既改掉旧版“模型默认留空一提交就报错”，也不做成完全黑盒直跳导致开发者找不到资源 ID 与改配置入口。'
         },
         {
           id: 's1-L2',
           target: '#tgt-s1-skill',
-          title: '② 官方技能包明面可见，正式版走平台公共库',
-          doText: '让新手直观看到“智能体之所以专业是因为挂了技能包”，可随时增删其他技能。',
-          dontText: '正式上线由后端预置为 public 公共技能，不在前端打包脚本调个人上传接口污染用户列表。'
+          title: '② 拒绝技能包黑盒：直接展开「企业可沉淀家底」结构',
+          doText: '透明展示技能包内的流程规则、企业专属底线/字典表与校验脚本，点明“换成贵司自己的规则表即可变成专属生产底座”。',
+          dontText: '解决 90% 新手没见过真技能包内部长什么样、不会把公司家底打包沉淀上来的最大流失卡点。'
         }
       ],
       right: [
         {
           id: 's1-R1',
           target: '#tgt-s1-adv',
-          title: '③ 收起 MCP / 引擎 / 元数据，不做右栏 YAML',
-          doText: '把非研发用不上的远程 MCP 地址、底层引擎与元数据统一收进底部折叠区，界面清爽对齐。',
-          dontText: '不做百炼/Claude 右半屏实时 YAML 栏（我方无吃 YAML 的自研 CLI，复制出去跑不通纯属摆设）。'
+          title: '③ 低频 4 项收进折叠区，右侧不摆无用 YAML',
+          doText: '把外部 MCP、执行引擎、内置工具集、自定义元数据统一收进底部折叠区（展开即可查看完整配置）。',
+          dontText: '不照搬百炼或 Claude 右半屏的实时 YAML 栏——我们没有吃这份 YAML 的自研 CLI，摆着纯占半屏面积。'
         }
       ]
     },
@@ -1626,18 +1867,18 @@
         {
           id: 's2-L1',
           target: '#tgt-s2-reuse',
-          title: '① 默认复用就绪云沙箱，免重复创建等待',
-          doText: '优先自动复用账号下兼容的平台托管云沙箱（无则静默创建），秒级就绪且不刷出一堆重复环境。',
-          dontText: '选中默认环境时隐藏多余的历史环境 ID 下拉框，不让新手做底层运维选择题。'
+          title: '① 默认复用现成云沙箱，不用每次新建干等',
+          doText: '优先复用账号里已就绪的平台云沙箱（无则静默初始化），秒级下一步，不在账号里刷出一堆重复环境。',
+          dontText: '选默认环境时收起多余的环境 ID 下拉框，不让第一次上手的用户做复杂的底层机器与自托管选择题。'
         }
       ],
       right: [
         {
           id: 's2-R1',
           target: '#tgt-s2-submit',
-          title: '② 按钮文案随选项联动，前置说明自托管限制',
-          doText: '选默认环境时按钮叫「下一步」，切到创建新环境才叫「创建并继续」，消除语义自相矛盾。',
-          dontText: '不在这一页默认摊开 6 类语言安装包（APT/Pip/Npm）与域名白名单重表单。'
+          title: '② 按钮随选项语义联动，新建才展开网络策略',
+          doText: '选默认环境时按钮叫「下一步」，切到创建新环境才展开名称与网络白名单策略并变为「创建并继续」。',
+          dontText: '不在快速开始默认平铺 6 类语言预装包表单，避免拖慢环境构建速度或因包名拼写导致构建失败。'
         }
       ]
     },
@@ -1646,25 +1887,25 @@
         {
           id: 's3-L1',
           target: '#tgt-s3-files',
-          title: '① 「文件」上移至明面首位，自带脱敏示例',
-          doText: '手头没现成账单/合同的新用户可直接用预挂示例文件跑通；也可点 × 换成自己的真实文件。',
-          dontText: '纠正线上现状“把文件上传藏在高级折叠抽屉、却把 0 模板用到的凭据库摆前面”的倒挂布局。'
+          title: '① 文件上传拎到明面，自带脱敏样本即刻可跑',
+          doText: '手头没文件也能用自带样本一键试跑；点 × 移除或点模拟上传，立即体验换成自有业务文件。',
+          dontText: '改掉线上旧版“把文件上传藏在底部折叠区，反而把用不上的凭据库摆在最上面”的反直觉顺序。'
         },
         {
           id: 's3-L2',
           target: '#tgt-s3-prompt',
-          title: '② 换自有文件自动同步下方首条指令文件名',
-          doText: '删掉示例文件或上传自有文件时，自动把指令里的书名号文件名替换成当前挂载文件，防跑偏报错。',
-          dontText: '避免用户换了自己的 12 月账单，底下指令却还写死让 AI 去找已被删掉的示例 CSV。'
+          title: '② 增删文件时，下方指令文件名智能联动',
+          doText: '换成自有文件时自动同步指令中的《文件名》；删光全部文件时自动切回无文件任务指令，绝不残留空引用。',
+          dontText: '防止用户删掉或换了文件，底下提示词却还让智能体去读已经不存在的旧示例文件名。'
         }
       ],
       right: [
         {
           id: 's3-R1',
           target: '#tgt-s3-adv',
-          title: '③ 凭据库与切换 API Key 收进底部折叠',
-          doText: '系统已自动选中有效执行 Key（跳过禁用失效 Key），把低频凭据库与换 Key 收在底部保持主线干净。',
-          dontText: '不自造快速开始专属聊天框——点「启动并进入会话」直接进正式全屏会话工作区。'
+          title: '③ 自动匹配有效 Key，启动直达正式会话页',
+          doText: '自动过滤已禁用 Key 并绑定有效推理密钥，把凭据库与换 Key 收在底部折叠框（0 Key 专项引导归入二期）。',
+          dontText: '不在快速开始里另造一套缩水版试玩小聊天框，点启动直接进正式双栏会话工作区。'
         }
       ]
     },
@@ -1673,34 +1914,44 @@
         {
           id: 'w-L1',
           target: '#tgt-ws-chat',
-          title: '① 直接复用正式会话页，双份产物当场可验',
-          doText: '左侧清晰展示沙箱调用技能脚本算账与零错误校验过程，底部可继续追问改配色或追算指标。',
-          dontText: '不在快速开始里维护第二套缩水版聊天界面，保证试玩体验与日常正式工作区 100% 一致。'
+          title: '① 复用正式双栏会话页，追问提示随场景切换',
+          doText: '左侧展示沙箱调用技能脚本计算与校验轨迹，底部追问占位提示随当前场景动态切换，可多轮增量微调。',
+          dontText: '不维护第二套简陋试玩页，保证快速开始体验与日常正式会话详情页（#1164）100% 一致。'
         }
       ],
       right: [
         {
           id: 'w-R1',
-          target: '#tgt-ws-preview',
-          title: '② 右侧当场交互预览 + 一键下载 Office 源文件',
-          doText: '每个官方技能同时输出右侧可交互网页看板与可下载编辑的 .xlsx / .pptx / .docx 真文件。',
-          dontText: '解决线上文科/运营用户跑完后“找不到在哪下载 Word/Excel”或“拿到一堆源码本地打不开”的流失痛点。'
+          target: '#tgt-ws-actions',
+          title: '② 聚焦两个真闭环转化出口，砍掉伪定时入口',
+          doText: '右上角只留「换自有文件新开一轮」与「真实 /v1 闭环代码 + 本地 Skill 接入」（含 cURL/Python/TS 与一键复制）。',
+          dontText: '不在上传静态文件的场景硬推“每天 9 点重跑旧文件”的伪定时任务（动态数据源定时任务留待二期专项闭环）。'
         },
         {
           id: 'w-R2',
-          target: '#tgt-ws-actions',
-          title: '③ 顺手接上「换真文件重跑」与「真 ID 接入业务」',
-          doText: '顶部一键用同款智能体换自己文件新开一轮，或复制填好真实 agent_id 的 API 代码 / 本地 Skill 指令 / 设定时任务。',
-          dontText: '告别线上静态假 ID 代码模板，把 1 分钟试玩顺畅转化为个人复购或企业后台长期 API 消耗。'
+          target: '#tgt-ws-preview',
+          title: '③ 右侧同屏交互验货 + 一键下载标准成品',
+          doText: '无论 16:9 幻灯片、四列对账表还是严格校验后的 JSON / SOP 回单，右侧当场点验，顶部一键下载原文件。',
+          dontText: '彻底解决用户跑完“找不到在哪下载 Office/JSON 文件”或在笔记本屏上表格与按钮被截断挤压的问题。'
         }
       ]
     }
   };
 
   /* ==================== 5. 渲染器 ==================== */
+  function setGalleryFilter(gf) {
+    state.galleryFilter = gf;
+    document.querySelectorAll('#gallery-filter-bar .filter-pill').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.gfilter === gf);
+    });
+    renderGallery();
+  }
+
   function renderGallery() {
     const grid = document.getElementById('gallery-grid');
-    grid.innerHTML = GALLERY_SHOTS.map((s, i) => `
+    const gf = state.galleryFilter || 'all';
+    const items = GALLERY_SHOTS.filter(s => gf === 'all' || s.group === gf);
+    grid.innerHTML = items.map((s, i) => `
       <article class="shot-card">
         <div class="shot-head">
           <strong>${i + 1}. ${s.title}</strong>
@@ -1711,9 +1962,14 @@
           <span class="shot-zoom-tip">🔍 点击放大原图</span>
         </div>
         <div class="shot-body">
-          <div class="why-line"><span class="why-pill scene">摆了什么场景</span><span>${s.scene}</span></div>
-          <div class="why-line"><span class="why-pill">依赖前提</span><span>${s.craft}</span></div>
-          <div class="why-line"><span class="why-pill fit">借避取舍</span><span>${s.fit}</span></div>
+          <div class="why-line"><span class="why-pill scene">${s.group === 'commercial' ? '核心界面' : '它放了什么'}</span><span>${s.scene}</span></div>
+          <div class="why-line"><span class="why-pill">${s.group === 'commercial' ? '商业壁垒' : '特点 / 卡点'}</span><span>${s.craft}</span></div>
+          <div class="why-line"><span class="why-pill fit">${s.group === 'commercial' ? '80% 复刻法' : '我们怎么借'}</span><span>${s.fit}</span></div>
+          ${s.tplKey ? `
+            <div style="margin-top:4px;display:flex;justify-content:flex-end">
+              <button type="button" class="qn-ghost-btn" style="height:26px;padding:0 10px;font-size:11.5px;color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff" onclick="tryPickedScene('${s.tplKey}')">⚡ 点此试玩我们基于 AgentAPI 复刻的 80% 同款样板 →</button>
+            </div>
+          ` : ''}
         </div>
       </article>
     `).join('');
@@ -1754,11 +2010,11 @@
           <td>
             ${isPick ? `
               <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px">
-                <span class="tag ok">✅ 本期入选</span>
+                <span class="tag ok">✅ 本次入选</span>
                 <button type="button" class="qn-ghost-btn" style="height:26px;padding:0 9px;font-size:11.5px" onclick="tryPickedScene('${item.tplKey}')">试玩此场景 →</button>
               </div>
             ` : `
-              <span class="tag bad">❌ 明确淘汰</span>
+              <span class="tag bad">❌ 不选</span>
             `}
           </td>
         </tr>
@@ -1776,15 +2032,35 @@
     state.model = 'deepseek/deepseek-v4-pro-0813';
     state.agentDesc = tpl.agentDesc;
     state.system = tpl.system;
+    state.activeSkillTitle = tpl.skillTitle || '';
     state.advStep1Open = false;
     state.envMode = 'reuse';
+    state.envNetMode = 'unrestricted';
     state.files = tpl.sampleFiles.map(f => ({ ...f }));
     state.initialMessage = tpl.samples[0] ? tpl.samples[0].prompt : '';
     state.advStep3Open = false;
     state.chatExtra = [];
     state.xlsTab = 'diff';
     state.pptSlide = 1;
+    state.jsonView = 'json';
+    state.sopView = 'reply';
+    state.dashFilter = 'all';
     renderFinal();
+  }
+
+  function toggleTemplateSkill(remove) {
+    if (remove) {
+      state.activeSkillTitle = '';
+      showToast('已移除该技能（可随时点击 + 从官方技能库重新挂载）');
+    } else {
+      state.activeSkillTitle = state.tpl.skillTitle || '通用表格与文档排版技能（office-suite）';
+      showToast('已挂载官方技能：' + state.activeSkillTitle);
+    }
+    renderFinal();
+  }
+
+  function hintPortalNav(pageName) {
+    showToast('原型提示：当前聚焦「快速开始 → 试跑会话」主链路，正式控制台点击将进入「' + pageName + '」');
   }
 
   function resetFinalDemo() {
@@ -1816,7 +2092,7 @@
     state.files.splice(idx, 1);
     const nextNames = state.files.map(f => f.name);
     state.initialMessage = syncPromptFiles(state.initialMessage, prevNames, nextNames);
-    showToast('已移除文件，并自动同步下方首条任务消息');
+    showToast(nextNames.length ? '已移除文件，并自动同步下方首条任务消息' : '已移除全部挂载文件，已自动切换为免文件示例指令');
     renderFinal();
   }
 
@@ -1888,47 +2164,47 @@
     if (key === 'excel-reconcile') {
       return `
         <div>
-          <div style="background:#0f5c4d;color:#fff;padding:10px 13px;border-radius:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">
-            <div>
-              <strong style="font-size:13px">订单总账 vs 渠道回款自动对账看板</strong>
-              <div style="font-size:11px;color:#a7f3d0">已同步产出三页签活公式底稿：q3-reconciliation.xlsx（43 处动态公式零报错）</div>
+          <div style="background:#0f5c4d;color:#fff;padding:9px 12px;border-radius:8px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div style="min-width:0">
+              <strong style="font-size:12.8px;display:block">订单总账 vs 渠道回款自动对账看板</strong>
+              <div style="font-size:11px;color:#a7f3d0">已同步产出三页签活公式底稿：q3-reconciliation.xlsx（43 处公式零报错）</div>
             </div>
-            <span style="background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:99px;font-size:11px">逐笔勾稽</span>
+            <span style="background:rgba(255,255,255,0.16);padding:2px 8px;border-radius:99px;font-size:11px;white-space:nowrap;flex-shrink:0">逐笔勾稽</span>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:8px">
-              <div style="font-size:11px;color:#64748b">核对总单 / 一致</div>
-              <div style="font-size:16px;font-weight:800">10 / 7 笔</div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px">
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:7px 8px">
+              <div style="font-size:11px;color:#64748b;white-space:nowrap">核对总单 / 平账</div>
+              <div style="font-size:14.5px;font-weight:800;white-space:nowrap">10 / 7 笔</div>
             </div>
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:8px">
-              <div style="font-size:11px;color:#64748b">应收净额合计</div>
-              <div style="font-size:16px;font-weight:800">¥119,038</div>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:7px 8px">
+              <div style="font-size:11px;color:#64748b;white-space:nowrap">应收净额合计</div>
+              <div style="font-size:14.5px;font-weight:800;white-space:nowrap">¥119,038</div>
             </div>
-            <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:8px">
-              <div style="font-size:11px;color:#b91c1c">抓出净差额（3 笔异常）</div>
-              <div style="font-size:16px;font-weight:800;color:#dc2626">-¥1,701.00</div>
+            <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:7px 8px">
+              <div style="font-size:11px;color:#b91c1c;white-space:nowrap">净差额（3 笔异常）</div>
+              <div style="font-size:14.5px;font-weight:800;color:#dc2626;white-space:nowrap">-¥1,701.00</div>
             </div>
           </div>
-          <div style="display:flex;gap:6px;margin-bottom:8px">
-            <button type="button" class="sample-chip ${state.xlsTab === 'diff' ? 'active' : ''}" onclick="state.xlsTab='diff';renderFinal()">差异异常明细 (3)</button>
-            <button type="button" class="sample-chip ${state.xlsTab === 'channel' ? 'active' : ''}" onclick="state.xlsTab='channel';renderFinal()">按支付渠道汇总 (3)</button>
+          <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+            <button type="button" class="sample-chip ${state.xlsTab === 'diff' ? 'active' : ''}" style="white-space:nowrap" onclick="state.xlsTab='diff';renderFinal()">差异异常明细 (3)</button>
+            <button type="button" class="sample-chip ${state.xlsTab === 'channel' ? 'active' : ''}" style="white-space:nowrap" onclick="state.xlsTab='channel';renderFinal()">按支付渠道汇总 (3)</button>
           </div>
           ${state.xlsTab === 'diff' ? `
-            <table class="clean-table" style="font-size:11.8px;border:1px solid #e2e8f0">
-              <thead><tr><th>订单号 / 门店</th><th>应收</th><th>实收</th><th>异常原因</th></tr></thead>
+            <table class="clean-table compact-table" style="border:1px solid #e2e8f0;width:100%">
+              <thead><tr><th>订单号 / 门店</th><th style="white-space:nowrap">应收</th><th style="white-space:nowrap">实收</th><th>异常原因</th></tr></thead>
               <tbody>
-                <tr style="background:#fff1f2"><td><b>ORD-20260903</b><br>华南一区中心广场店</td><td>¥25,844</td><td>¥25,524</td><td style="color:#dc2626;font-weight:600">-¥320 短款（手续费差）</td></tr>
-                <tr style="background:#fffbeb"><td><b>ORD-20260906</b><br>华东四区中心街店</td><td>¥2,680</td><td>¥0</td><td style="color:#d97706;font-weight:600">-¥2,680 渠道未回款</td></tr>
-                <tr style="background:#eff6ff"><td><b>ORD-20260911</b><br>STL-990199</td><td>—</td><td>¥1,299</td><td style="color:#1d4ed8;font-weight:600">+¥1,299 系统漏记掉单</td></tr>
+                <tr style="background:#fff1f2"><td><b>ORD-20260903</b><br><span style="color:#64748b">华南中心店</span></td><td style="white-space:nowrap">¥25,844</td><td style="white-space:nowrap">¥25,524</td><td style="color:#dc2626;font-weight:600">-¥320 手续费短款</td></tr>
+                <tr style="background:#fffbeb"><td><b>ORD-20260906</b><br><span style="color:#64748b">华东中心街店</span></td><td style="white-space:nowrap">¥2,680</td><td style="white-space:nowrap">¥0</td><td style="color:#d97706;font-weight:600">-¥2,680 渠道未回款</td></tr>
+                <tr style="background:#eff6ff"><td><b>ORD-20260911</b><br><span style="color:#64748b">STL-990199</span></td><td style="white-space:nowrap">—</td><td style="white-space:nowrap">¥1,299</td><td style="color:#1d4ed8;font-weight:600">+¥1,299 系统漏记单</td></tr>
               </tbody>
             </table>
           ` : `
-            <table class="clean-table" style="font-size:11.8px;border:1px solid #e2e8f0">
-              <thead><tr><th>支付渠道（SUMIF 活公式）</th><th>应收合计</th><th>实收合计</th><th>净差额</th></tr></thead>
+            <table class="clean-table compact-table" style="border:1px solid #e2e8f0;width:100%">
+              <thead><tr><th>支付渠道（SUMIF）</th><th style="white-space:nowrap">应收合计</th><th style="white-space:nowrap">实收合计</th><th style="white-space:nowrap">净差额</th></tr></thead>
               <tbody>
-                <tr><td>微信商业支付</td><td>¥36,976.80</td><td>¥38,275.80</td><td style="color:#1d4ed8;font-weight:600">+¥1,299.00</td></tr>
-                <tr><td>支付宝企业收单</td><td>¥27,732.60</td><td>¥27,732.60</td><td style="color:#15803d;font-weight:600">¥0.00 ✓</td></tr>
-                <tr><td>银联商务通道</td><td>¥45,227.00</td><td>¥44,907.00</td><td style="color:#dc2626;font-weight:600">-¥320.00</td></tr>
+                <tr><td>微信商业支付</td><td style="white-space:nowrap">¥36,976.8</td><td style="white-space:nowrap">¥38,275.8</td><td style="color:#1d4ed8;font-weight:600;white-space:nowrap">+¥1,299.00</td></tr>
+                <tr><td>支付宝企业收单</td><td style="white-space:nowrap">¥27,732.6</td><td style="white-space:nowrap">¥27,732.6</td><td style="color:#15803d;font-weight:600;white-space:nowrap">¥0.00 ✓</td></tr>
+                <tr><td>银联商务通道</td><td style="white-space:nowrap">¥45,227.0</td><td style="white-space:nowrap">¥44,907.0</td><td style="color:#dc2626;font-weight:600;white-space:nowrap">-¥320.00</td></tr>
               </tbody>
             </table>
           `}
@@ -1945,63 +2221,208 @@
       const cur = slides[(state.pptSlide - 1) % slides.length];
       return `
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
             <span style="font-size:12px;font-weight:600;color:#475569">16:9 幻灯片在线放映（第 ${state.pptSlide} / 3 页示意）</span>
-            <div style="display:flex;gap:6px">
-              <button type="button" class="sample-chip" onclick="state.pptSlide=Math.max(1,state.pptSlide-1);renderFinal()">◀ 上一页</button>
-              <button type="button" class="sample-chip" onclick="state.pptSlide=Math.min(3,state.pptSlide+1);renderFinal()">下一页 ▶</button>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <button type="button" class="sample-chip" style="white-space:nowrap" onclick="state.pptSlide=Math.max(1,state.pptSlide-1);renderFinal()">◀ 上一页</button>
+              <button type="button" class="sample-chip" style="white-space:nowrap" onclick="state.pptSlide=Math.min(3,state.pptSlide+1);renderFinal()">下一页 ▶</button>
             </div>
           </div>
-          <div style="background:linear-gradient(135deg,#0f2942,#1d4ed8);color:#fff;border-radius:10px;padding:24px 22px;min-height:220px;display:flex;flex-direction:column;justify-content:center">
-            <div style="font-size:11px;color:#93c5fd;letter-spacing:0.06em;margin-bottom:8px">${cur.tag}</div>
-            <div style="font-size:20px;font-weight:800;margin-bottom:12px">${cur.title}</div>
-            <div style="font-size:13px;color:#dbeafe;line-height:1.6">${cur.body}</div>
+          <div style="background:linear-gradient(135deg,#0f2942,#1d4ed8);color:#fff;border-radius:10px;padding:18px 20px;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center">
+            <div style="font-size:10.5px;color:#93c5fd;letter-spacing:0.06em;margin-bottom:6px">${cur.tag}</div>
+            <div style="font-size:18px;font-weight:800;margin-bottom:10px">${cur.title}</div>
+            <div style="font-size:12.5px;color:#dbeafe;line-height:1.55">${cur.body}</div>
           </div>
         </div>
       `;
     }
 
-    if (key === 'web-showcase') {
-      const unitPrice = state.deskWidth === 140 ? 2180 : state.deskWidth === 160 ? 2480 : 2880;
-      const discount = state.deskSets >= 10 ? 0.88 : 1;
-      const total = Math.round(unitPrice * state.deskSets * discount);
+    if (key === 'data-dashboard') {
+      const rows = [
+        { k: 'direct', name: '直营顾问团队', rev: '¥168.0万', margin: '64.2%', roi: '11.4x', ok: true },
+        { k: 'content', name: '技术社区与内容引流', rev: '¥96.4万', margin: '61.0%', roi: '8.9x', ok: true },
+        { k: 'ad', name: '竞价泛词买量（低效预警）', rev: '¥40.4万', margin: '38.5%', roi: '0.86x', ok: false }
+      ].filter(r => state.dashFilter === 'all' || (state.dashFilter === 'warn' && !r.ok));
       return `
-        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:14px">
-          <div style="background:#1e3a8a;color:#fff;border-radius:8px;padding:14px 16px;margin-bottom:12px">
-            <span style="font-size:10.5px;color:#fde68a;font-weight:700">云舒工位 · 企业定制官网</span>
-            <h4 style="margin:4px 0 4px;font-size:17px">智能双电机静音升降办公桌</h4>
-            <div style="font-size:12px;color:#bfdbfe">45dB 图书馆级静音 · 四档坐站高度记忆 · 企业批量包安装质保 5 年</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+            <strong style="font-size:13px">全渠道营收与投放 ROI 核算看板</strong>
+            <div style="display:flex;gap:5px">
+              <button type="button" class="sample-chip ${state.dashFilter === 'all' ? 'active' : ''}" style="white-space:nowrap" onclick="state.dashFilter='all';renderFinal()">全部渠道 (3)</button>
+              <button type="button" class="sample-chip ${state.dashFilter === 'warn' ? 'active' : ''}" style="white-space:nowrap" onclick="state.dashFilter='warn';renderFinal()">⚠ 亏损预警 (1)</button>
+            </div>
           </div>
-          <div style="background:#fff;border:1px solid #fed7aa;border-radius:8px;padding:12px">
-            <strong style="color:#7c2d12;display:block;margin-bottom:8px">🧮 在线实时规格与团购报价器（可拖动体验）</strong>
-            <div style="display:flex;gap:6px;margin-bottom:10px">
-              ${[140, 160, 180].map(w => `
-                <button type="button" class="sample-chip ${state.deskWidth === w ? 'active' : ''}" onclick="state.deskWidth=${w};renderFinal()">桌宽 ${(w / 100).toFixed(1)}m</button>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px">
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:7px 8px">
+              <div style="font-size:11px;color:#64748b">下半年总营收</div>
+              <div style="font-size:14.5px;font-weight:800">¥304.8万</div>
+            </div>
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:7px 8px">
+              <div style="font-size:11px;color:#15803d">综合投放 ROI</div>
+              <div style="font-size:14.5px;font-weight:800;color:#15803d">8.04x</div>
+            </div>
+            <div style="background:#fff1f2;border:1px solid #fecdd3;border-radius:7px;padding:7px 8px">
+              <div style="font-size:11px;color:#be123c">建议立砍预算</div>
+              <div style="font-size:14.5px;font-weight:800;color:#be123c">竞价泛词</div>
+            </div>
+          </div>
+          <table class="clean-table compact-table" style="border:1px solid #e2e8f0;width:100%">
+            <thead><tr><th>获客渠道</th><th style="white-space:nowrap">销售营收</th><th style="white-space:nowrap">毛利率</th><th style="white-space:nowrap">核算 ROI</th></tr></thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr style="${r.ok ? '' : 'background:#fff1f2'}">
+                  <td><b>${r.name}</b></td>
+                  <td style="white-space:nowrap">${r.rev}</td>
+                  <td style="white-space:nowrap">${r.margin}</td>
+                  <td style="white-space:nowrap;font-weight:700;color:${r.ok ? '#15803d' : '#dc2626'}">${r.roi} ${r.ok ? '✓' : '⚠ 亏损'}</td>
+                </tr>
               `).join('')}
-            </div>
-            <label style="display:block;font-size:12px;color:#475569;margin-bottom:6px">
-              企业采购套数：<b>${state.deskSets} 套</b> ${state.deskSets >= 10 ? '<span class="tag ok">已享满 10 套 88 折</span>' : '<span class="tag">满 10 套享 88 折</span>'}
-            </label>
-            <input type="range" min="1" max="50" value="${state.deskSets}" style="width:100%" oninput="state.deskSets=Number(this.value);renderFinal()" />
-            <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:baseline;background:#fff7ed;padding:8px 12px;border-radius:7px">
-              <span style="font-size:12px;color:#9a3412">预估包安装总价：</span>
-              <strong style="font-size:20px;color:#c2410c">¥${total.toLocaleString()}</strong>
-            </div>
-          </div>
+            </tbody>
+          </table>
         </div>
       `;
     }
 
-    return `
-      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:16px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <strong style="font-size:14px">${state.tpl.title} · 在线可视化成品预览</strong>
-          <span class="tag ok">沙箱脚本校验通过 ✓</span>
+    if (key === 'contract-audit') {
+      const risks = [
+        { lv: '红灯触线（必改）', tone: '#b91c1c', bg: '#fff1f2', bd: '#fecdd3', rule: '触犯公司 Playbook §4.1：严禁默示自动验收', clause: '合同第 5.2 条：交付满 5 日未提书面异议视为自动验收合格', fix: '须经甲方完成联调测试并签署书面《终验确认单》后方为合格，不适用任何默示验收。' },
+        { lv: '红灯触线（必改）', tone: '#b91c1c', bg: '#fff1f2', bd: '#fecdd3', rule: '触犯公司 Playbook §6.2：定制成果产权须归我方', clause: '合同第 8.1 条：定制开发全部源码及衍生知识产权归乙方所有', fix: '委托定制产生的全部源码、文档及知识产权自产生之日起归甲方单独所有（乙方既有通用组件除外）。' },
+        { lv: '黄灯偏离（可谈）', tone: '#b45309', bg: '#fffbeb', bd: '#fde68a', rule: '偏离公司 Playbook §2.3：标准账期 45 天（可谈区间 30~60 天）', clause: '合同第 3.1 条：收到发票后 15 个工作日内支付尾款', fix: '建议调整为：终验合格且收到合规增值税专票后 30 个自然日内支付尾款。' }
+      ];
+      return `
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+            <strong style="font-size:12.8px">对照《本公司采购签约底线 Playbook》逐条核查</strong>
+            <div style="display:flex;gap:4px">
+              <span class="tag bad">红灯 ×2</span>
+              <span class="tag warn">黄灯 ×1</span>
+              <span class="tag ok">绿灯 ×9</span>
+            </div>
+          </div>
+          ${risks.map(r => `
+            <div style="border:1px solid ${r.bd};background:${r.bg};border-radius:8px;padding:8px 10px;font-size:11.8px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:${r.tone};font-weight:700;margin-bottom:3px">
+                <span style="white-space:nowrap;flex-shrink:0">● ${r.lv}</span>
+                <span style="font-weight:500;font-size:11px;text-align:right">${r.rule}</span>
+              </div>
+              <div style="color:#334155;margin-bottom:5px">${r.clause}</div>
+              <div style="color:#1e3a8a;background:#fff;border:1px solid #dbeafe;border-radius:6px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <span><b>标准替换词：</b>${r.fix}</span>
+                <button type="button" class="qn-ghost-btn" style="height:23px;padding:0 8px;font-size:11px" onclick="copyPlainText('${r.fix}')">复制</button>
+              </div>
+            </div>
+          `).join('')}
         </div>
-        <p style="color:#475563;font-size:12.5px;line-height:1.6">已按挂载的 <code>${state.tpl.skillId || 'sandbox'}</code> 规范生成双份交付物：右侧支持直接在线阅读、筛选或复制修改词，顶部可一键下载标准排版的可编辑源文件。</p>
-        <div style="background:#fff;border:1px solid #dbe3ef;border-radius:8px;padding:12px;margin-top:10px;font-size:12.2px">
-          <div><b>本次处理输入：</b>${state.files.length ? state.files.map(f => f.name).join('、') : '按任务主题直接生成'}</div>
-          <div style="margin-top:6px"><b>产出可下载文件：</b>${state.tpl.deliverables.join(' 、 ')}</div>
+      `;
+    }
+
+    if (key === 'json-extractor') {
+      const jsonSample = `{
+  "schema_version": "erp_ap_intake.v2",
+  "bill_no": "INV-202612-0892",
+  "vendor": { "name": "苏州精工智控装备有限公司", "tax_id_verified": true },
+  "currency": "CNY",
+  "tax_rate": 0.13,
+  "line_items": [
+    { "sku": "SV-400A", "qty": 4, "unit_net": 10619.47, "tax": 5522.12, "gross": 48000.00 },
+    { "sku": "TC-210",  "qty": 2, "unit_net": 7433.63,  "tax": 1932.74, "gross": 16800.00 }
+  ],
+  "total_with_tax": 64800.00,
+  "audit_gate": { "schema_valid": true, "line_math_passed": true, "duplicate_bill": false }
+}`;
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <div style="display:flex;gap:5px">
+              <button type="button" class="sample-chip ${state.jsonView === 'json' ? 'active' : ''}" style="white-space:nowrap" onclick="state.jsonView='json';renderFinal()">{ } ERP 入库标准 JSON</button>
+              <button type="button" class="sample-chip ${state.jsonView === 'table' ? 'active' : ''}" style="white-space:nowrap" onclick="state.jsonView='table';renderFinal()">✓ 算术与税号硬校验 (4/4)</button>
+            </div>
+            <span class="tag ok">零误差放行 ✓</span>
+          </div>
+          ${state.jsonView === 'json' ? `
+            <div class="code-wrap">
+              <button type="button" class="copy-btn" onclick="copyPlainText(document.getElementById('preview-json-code').textContent)">复制 JSON</button>
+              <pre class="code-pre" id="preview-json-code" style="margin:0;max-height:255px">${jsonSample}</pre>
+            </div>
+          ` : `
+            <table class="clean-table compact-table" style="border:1px solid #e2e8f0;width:100%">
+              <thead><tr><th>Python 审计关卡</th><th>单据抽取与计算值</th><th>复核结论</th></tr></thead>
+              <tbody>
+                <tr><td>合格供应商税号白名单</td><td>91320594MA1X89204K</td><td style="color:#15803d;font-weight:600">命中在册供应商 ✓</td></tr>
+                <tr><td>行项目 单价×数量+13%税</td><td>48,000.00 + 16,800.00</td><td style="color:#15803d;font-weight:600">与票面总额 ¥64,800.00 零分差 ✓</td></tr>
+                <tr><td>历史账单防重校验</td><td>INV-202612-0892</td><td style="color:#15803d;font-weight:600">未发现重复入账 ✓</td></tr>
+              </tbody>
+            </table>
+          `}
+        </div>
+      `;
+    }
+
+    if (key === 'sop-responder') {
+      const ticketJson = `{
+  "ticket_id": "INC-20261229-041",
+  "severity": "P1_CRITICAL",
+  "matched_runbook": "gateway-error-runbook.md#section-2.3",
+  "root_cause": "payment-upstream gRPC connection pool exhausted (128/128 leaked on retry)",
+  "auto_action": "route_to_sre_oncall_and_send_customer_eta",
+  "new_kb_candidate": "SDK retry without context deadline causes pool saturation"
+}`;
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" class="sample-chip ${state.sopView === 'reply' ? 'active' : ''}" style="white-space:nowrap" onclick="state.sopView='reply';renderFinal()">✓ 根因与处置回单</button>
+              <button type="button" class="sample-chip ${state.sopView === 'assets' ? 'active' : ''}" style="white-space:nowrap" onclick="state.sopView='assets';renderFinal()">📦 命中的企业知识包</button>
+              <button type="button" class="sample-chip ${state.sopView === 'json' ? 'active' : ''}" style="white-space:nowrap" onclick="state.sopView='json';renderFinal()">{ } 工单回写 JSON</button>
+            </div>
+            <span class="tag bad">SLA: P1 紧急</span>
+          </div>
+          ${state.sopView === 'reply' ? `
+            <div style="border:1px solid #c7d2fe;background:#f8faff;border-radius:8px;padding:10px 11px;font-size:11.9px">
+              <div style="font-weight:700;color:#1e1b4b;margin-bottom:6px">命中《网关与微服务错误码 Runbook v3》§2.3 · 连接池耗尽</div>
+              <div style="background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:8px 10px;line-height:1.58;margin-bottom:8px">
+                <div><b>1. 脚本筛查证据：</b>18.4KB 日志中共聚合出 <code>142 次 upstream timeout (502)</code>，全部集中在支付上游连接池满载 <code>128/128</code> 后触发。</div>
+                <div><b>2. 标准止损与回单（按 §2.3）：</b>① 研发侧执行连接池热扩容并开启超时断路器；② 已按 P1 模板生成客户安抚回单（预计 15 分钟恢复）。</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.3px;color:#4338ca">
+                <span>💡 已同步提取本次“重试未设超时导致泄漏”为新知识库候选条目</span>
+                <button type="button" class="qn-ghost-btn" style="height:24px;padding:0 8px;font-size:11px" onclick="showToast('已复制标准客户回单与研发升级简报')">复制回单</button>
+              </div>
+            </div>
+          ` : state.sopView === 'assets' ? `
+            <div style="border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;padding:10px 12px;font-size:11.8px;line-height:1.6">
+              <div style="font-weight:700;color:#0f172a;margin-bottom:6px">为什么企业愿意长期付费跑？（家底越积越厚，迁不走）：</div>
+              <div>📄 <code>SKILL.md</code> — 规定先跑脚本筛日志、再查手册、最后回流新案例</div>
+              <div>📘 <code>references/网关错误码Runbook_v3.md</code> — <b>本次命中 §2.3 条款</b></div>
+              <div>📊 <code>references/企业客户SLA分级表.csv</code> — <b>自动匹配核心客户 P1 时限</b></div>
+              <div>🐍 <code>scripts/correlate_error_log.py</code> — 沙箱毫秒级统计错误分布</div>
+              <div style="margin-top:7px;padding:6px 8px;background:#eff6ff;border-radius:6px;color:#1d4ed8;font-size:11.3px">👉 换成贵司自己的错误码文档与客服手册，就能通过 API 接进飞书/Jira 自动接单排障。</div>
+            </div>
+          ` : `
+            <div class="code-wrap">
+              <button type="button" class="copy-btn" onclick="copyPlainText(document.getElementById('preview-sop-json').textContent)">复制 JSON</button>
+              <pre class="code-pre" id="preview-sop-json" style="margin:0;max-height:240px">${ticketJson}</pre>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    const singleFile = state.tpl.deliverables.length === 1;
+    return `
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:15px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
+          <strong style="font-size:13.5px">${state.tpl.title} · 团队周度工作台在线预览</strong>
+          <span class="tag ok">单页 HTML 自包含成品 ✓</span>
+        </div>
+        <p style="color:#475563;font-size:12.3px;line-height:1.6;margin:0 0 10px">
+          ${singleFile
+            ? '已在云沙箱内生成可直接交互并下载保存的独立网页成品文件：'
+            : `已按挂载的 <code>${state.tpl.skillId || 'sandbox'}</code> 规范同步生成在线预览与可下载源文件：`}
+        </p>
+        <div style="background:#fff;border:1px solid #dbe3ef;border-radius:8px;padding:11px;font-size:12px">
+          <div><b>本次任务输入：</b>${state.files.length ? state.files.map(f => f.name).join('、') : '按任务主题直接生成'}</div>
+          <div style="margin-top:6px"><b>产出可下载文件（${state.tpl.deliverables.length} 个）：</b>${state.tpl.deliverables.join(' 、 ')}</div>
         </div>
       </div>
     `;
@@ -2020,17 +2441,21 @@
           <h2 id="tgt-home-title">智能体模板</h2>
           <button type="button" class="qn-primary-btn" id="tgt-blank-btn" onclick="openTemplate('blank')">从空白创建</button>
         </div>
-        <div class="qs-banner">使用预置提示词、专业技能与示例文件的官方案例快速创建，每一步均可见可改，创建后可随时增删能力</div>
+        <div class="qs-banner">瞄准商业化验证过的 6 大黄金行业：预置行业技能包、校验脚本与脱敏样本，开箱即刻复刻头部商业 Agent 80% 核心工作流，替换 20% 自有规则即可接 API 上线</div>
         <div class="case-grid">
           ${TEMPLATES.map((t, idx) => `
             <div class="case-card" id="tgt-card-${idx}" onclick="openTemplate('${t.key}')">
               <div class="case-preview">${getCaseSvg(t.key)}</div>
               <div class="case-body">
+                <div class="case-ind-row">
+                  <span class="case-ind-pill">${t.industry || '行业样板'}</span>
+                  <span class="case-ref-hint">行业底座样板</span>
+                </div>
                 <h3 class="case-title">${t.title}</h3>
                 <p class="case-desc">${t.desc}</p>
                 <div class="case-foot">
-                  <span class="case-meta">${t.meta}</span>
-                  <span class="case-link">使用模板 →</span>
+                  <span class="case-meta ${t.prime ? 'prime' : ''}">${t.meta}</span>
+                  <span class="case-link">复刻体验 →</span>
                 </div>
               </div>
             </div>
@@ -2046,7 +2471,7 @@
             <h3>创建智能体</h3>
             <p>配置智能体的模型、系统提示词与扩展能力，模板预置项可直接保留或按需增删</p>
           </div>
-          <div class="f-grid2">
+          <div class="f-grid2" id="tgt-s1-toprow">
             <div class="f-group">
               <label class="f-label">智能体名称<span class="req">*</span></label>
               <input class="f-input" value="${state.agentName}" oninput="state.agentName=this.value" />
@@ -2054,8 +2479,8 @@
             <div class="f-group" id="tgt-s1-model">
               <label class="f-label">模型<span class="req">*</span></label>
               <select class="f-select" onchange="state.model=this.value">
-                <option value="deepseek/deepseek-v4-pro-0813" ${state.model.includes('deepseek') ? 'selected' : ''}>deepseek/deepseek-v4-pro-0813（推荐 · 工具调用）</option>
-                <option value="claude-sonnet-4-5" ${state.model.includes('claude') ? 'selected' : ''}>claude-sonnet-4-5（工具调用 · 推理）</option>
+                <option value="deepseek/deepseek-v4-pro-0813" ${state.model.includes('deepseek') ? 'selected' : ''}>deepseek/deepseek-v4-pro-0813（推荐）</option>
+                <option value="claude-sonnet-4-5" ${state.model.includes('claude') ? 'selected' : ''}>claude-sonnet-4-5（工具与推理）</option>
                 <option value="qwen3-coder-plus" ${state.model.includes('qwen') ? 'selected' : ''}>qwen3-coder-plus（代码与计算）</option>
               </select>
             </div>
@@ -2066,27 +2491,53 @@
           </div>
           <div class="f-group">
             <label class="f-label">预设提示词（System Prompt）</label>
-            <textarea class="f-textarea" rows="4" oninput="state.system=this.value">${state.system}</textarea>
+            <textarea class="f-textarea" rows="5" oninput="state.system=this.value">${state.system}</textarea>
           </div>
           <div class="f-group" id="tgt-s1-skill">
-            <label class="f-label">技能 <span class="opt">（模板已预置，可继续添加或移除）</span></label>
+            <label class="f-label">技能包（企业规则与脚本载体） <span class="opt">（模板已预置样板家底，可展开查看目录或增删）</span></label>
             <div class="skill-tags">
-              ${state.tpl.skillTitle ? `<span class="skill-chip">★ ${state.tpl.skillTitle}</span>` : '<span style="color:#9ca3af;font-size:12px">未预置技能（可点击从技能库添加）</span>'}
+              ${state.activeSkillTitle
+                ? `<span class="skill-chip">★ ${state.activeSkillTitle} <button type="button" style="border:none;background:none;color:#1d4ed8;padding:0 2px;font-size:12px" title="移除技能" onclick="toggleTemplateSkill(true)">✕</button></span>`
+                : `<span style="color:#9ca3af;font-size:12px">当前未挂载技能</span>`}
+              ${state.activeSkillTitle && state.tpl.skillAssets ? `
+                <button type="button" class="qn-ghost-btn" style="height:24px;padding:0 8px;font-size:11.5px;margin-left:auto" onclick="state.showSkillFiles=!state.showSkillFiles;renderFinal()">${state.showSkillFiles ? '▾ 收起内部文件' : '▸ 查看技能包内部家底'}</button>
+              ` : `
+                <button type="button" class="qn-ghost-btn" style="height:24px;padding:0 8px;font-size:11.5px;margin-left:auto" onclick="toggleTemplateSkill(false)">+ 添加官方技能</button>
+              `}
             </div>
+            ${state.activeSkillTitle && state.showSkillFiles && state.tpl.skillAssets ? `
+              <div style="background:#f8fafc;border:1px solid #dbeafe;border-radius:7px;padding:8px 11px;font-size:11.8px;color:#334155;line-height:1.6">
+                <div style="font-weight:600;color:#1e3a8a;margin-bottom:3px">📦 该技能包内置的四件套结构（正式用时可替换为贵司自有规则表）：</div>
+                ${state.tpl.skillAssets.map(a => `<div style="font-family:var(--font-mono);font-size:11.3px">├─ ${a}</div>`).join('')}
+                ${state.tpl.moatTip ? `<div style="margin-top:5px;color:#0369a1;font-size:11.5px">💡 <b>沉淀价值：</b>${state.tpl.moatTip}</div>` : ''}
+              </div>
+            ` : ''}
           </div>
           <div class="collapse-box ${state.advStep1Open ? 'open' : ''}" id="tgt-s1-adv">
             <button type="button" class="collapse-head" onclick="state.advStep1Open=!state.advStep1Open;renderFinal()">
               <span>${state.advStep1Open ? '▾' : '▸'} 更多高级设置（可选：外部 MCP 服务、执行引擎、内置工具、元数据）</span>
-              <span style="font-size:11.5px;color:#94a3b8">默认已配齐</span>
+              <span style="font-size:11.5px;color:#94a3b8;white-space:nowrap">默认已配齐</span>
             </button>
             <div class="collapse-body">
-              <div class="f-group">
-                <label class="f-label">外部插件 / MCP 服务 <span class="opt">（可选）</span></label>
-                <div><button type="button" class="qn-ghost-btn" style="height:30px;font-size:12px" onclick="showToast('演示：按需添加远程 MCP 服务 URL')">+ 添加 MCP 服务</button></div>
+              <div class="f-grid2">
+                <div class="f-group">
+                  <label class="f-label">外部插件 / MCP 服务 <span class="opt">（可选）</span></label>
+                  <div><button type="button" class="qn-ghost-btn" style="height:30px;font-size:12px" onclick="showToast('演示：按需添加远程 MCP 服务地址与凭据')">+ 添加 MCP 服务</button></div>
+                </div>
+                <div class="f-group">
+                  <label class="f-label">底层执行引擎</label>
+                  <input class="f-input" value="Claude Code（已按可用 Key 自动对齐）" readonly />
+                </div>
               </div>
-              <div class="f-group">
-                <label class="f-label">底层执行引擎</label>
-                <input class="f-input" value="Claude Code（已按当前账号可用 API Key 自动对齐）" readonly />
+              <div class="f-grid2">
+                <div class="f-group">
+                  <label class="f-label">内置工具集</label>
+                  <input class="f-input" value="已默认启用沙箱终端、文件读写与网络访问" readonly />
+                </div>
+                <div class="f-group">
+                  <label class="f-label">自定义元数据（Metadata JSON）<span class="opt">（可选）</span></label>
+                  <input class="f-input" placeholder='例如：{"dept":"finance","env":"prod"}' />
+                </div>
               </div>
             </div>
           </div>
@@ -2124,11 +2575,26 @@
             <div style="color:#6b7280;font-size:12.3px;margin-left:20px">需要自定义出站网络白名单或预装特定语言依赖包时选择（自托管节点仅支持 Native 引擎）</div>
           </div>
           ${state.envMode === 'create' ? `
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px">
-              <div class="f-group">
-                <label class="f-label">新环境名称<span class="req">*</span></label>
-                <input class="f-input" value="Custom Cloud Sandbox" />
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px">
+              <div class="f-grid2">
+                <div class="f-group">
+                  <label class="f-label">新环境名称<span class="req">*</span></label>
+                  <input class="f-input" value="Custom Cloud Sandbox" />
+                </div>
+                <div class="f-group">
+                  <label class="f-label">出站网络策略</label>
+                  <select class="f-select" onchange="state.envNetMode=this.value;renderFinal()">
+                    <option value="unrestricted" ${state.envNetMode === 'unrestricted' ? 'selected' : ''}>允许出站联网（unrestricted）</option>
+                    <option value="limited" ${state.envNetMode === 'limited' ? 'selected' : ''}>指定域名白名单（limited）</option>
+                  </select>
+                </div>
               </div>
+              ${state.envNetMode === 'limited' ? `
+                <div class="f-group">
+                  <label class="f-label">允许访问的域名白名单 <span class="opt">（每行或逗号分隔）</span></label>
+                  <input class="f-input" placeholder="例如：api.example.com, *.qiniuapi.com" />
+                </div>
+              ` : ''}
             </div>
           ` : ''}
           <div class="wiz-foot">
@@ -2213,7 +2679,6 @@
             </div>
             <div style="display:flex;gap:7px;flex-wrap:wrap" id="tgt-ws-actions">
               <button type="button" class="qn-ghost-btn" style="height:30px;font-size:12px" onclick="goWizardStep(3);mockUploadOwnFile()">📂 换自有文件新开一轮</button>
-              <button type="button" class="qn-ghost-btn" style="height:30px;font-size:12px" onclick="openScheduleModal()">⏰ 设为定时任务</button>
               <button type="button" class="qn-primary-btn" style="height:30px;font-size:12px" onclick="openApiModal()">&lt;/&gt; API 与本地 Skill 接入</button>
             </div>
           </div>
@@ -2224,7 +2689,7 @@
                 <div class="msg-user">${state.initialMessage || '请使用默认配置开始演示任务'}</div>
                 <div class="msg-step">✓ 已挂载输入文件 (${state.files.length} 个) → 调用官方技能 ${state.tpl.skillId || 'sandbox-tools'} 脚本计算与零错误自检通过</div>
                 <div class="msg-ai">
-                  已完成任务处理并生成可交互预览与标准可编辑源文件（点击下方产物卡片可切换或下载）：
+                  已完成任务处理并生成${state.tpl.deliverables.length > 1 ? '在线预览与标准可下载文件' : '可交互交付物文件'}（点击下方产物卡片可直接下载）：
                   <div class="deliver-cards">
                     ${state.tpl.deliverables.map((d, i) => `
                       <span class="deliver-pill ${i === 0 ? 'active' : ''}" onclick="showToast('已触发下载：${d}')">📥 ${d}</span>
@@ -2237,8 +2702,8 @@
                 `).join('')}
               </div>
               <div class="chat-input-row">
-                <input class="f-input" id="ws-follow-input" placeholder="继续追问，例如：把异常汇总表改成深蓝配色 / 导出 PDF…" onkeydown="if(event.key==='Enter')sendFollowUp()" />
-                <button type="button" class="qn-primary-btn" style="height:32px;padding:0 12px" onclick="sendFollowUp()">发送</button>
+                <input class="f-input" id="ws-follow-input" placeholder="${state.tpl.followUpPlaceholder || '继续追问，例如：补充一节风险应对建议…'}" onkeydown="if(event.key==='Enter')sendFollowUp()" />
+                <button type="button" class="qn-primary-btn" style="height:32px;padding:0 13px" onclick="sendFollowUp()">发送</button>
               </div>
             </div>
 
@@ -2384,32 +2849,147 @@
     document.getElementById('lightbox').classList.remove('open');
   }
 
-  function openApiModal() {
-    document.getElementById('modal-title').textContent = '带真实资源 ID 的调用代码与本地编辑器 Skill 接入';
-    document.getElementById('modal-body').innerHTML = `
-      <p style="margin:0 0 8px;color:#475563">已自动填入刚刚创建成功的真实 <code>agent_id</code> 与 <code>environment_id</code>（告别静态假模板，10 秒接进业务系统或本地 Claude Code / Cursor）：</p>
-      <div style="font-weight:600;margin-top:8px">① 一行命令装入本地编辑器（官方 Skill 联动 #1172）</div>
-      <pre class="code-pre">npx skills add qiniu/skills --skill managed-agents
-# 然后直接对本地编辑器说：
-# “复用线上智能体 agt_9f82c1e0 与环境 env_cloud_01 接入当前项目后台”</pre>
-      <div style="font-weight:600;margin-top:12px">② 业务后台直接发起会话调用（cURL / Python / TS）</div>
-      <pre class="code-pre">curl -X POST https://agent.qiniuapi.com/v1/sessions \\
-  -H "Authorization: Bearer $AGENTAPI_API_KEY" \\
-  -d '{"agent":{"type":"agent_reference","id":"agt_9f82c1e0"},"environment_id":"env_cloud_01"}'</pre>
-    `;
-    document.getElementById('integrate-modal').classList.add('open');
+  function copyPlainText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast('✓ 已复制到剪贴板')).catch(() => fallbackCopy(txt));
+    } else {
+      fallbackCopy(txt);
+    }
   }
 
-  function openScheduleModal() {
-    document.getElementById('modal-title').textContent = '一键带参转为定时自动运行任务（Deployments）';
+  function fallbackCopy(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showToast('✓ 已复制到剪贴板');
+  }
+
+  function buildApiSnippet(lang) {
+    const inFile = (state.files[0] && state.files[0].name) || 'input_sample.csv';
+    const outFile = (state.tpl.deliverables[0] || 'output_result.xlsx').split('（')[0];
+    const promptShort = (state.initialMessage || '请按技能规范处理挂载文件并将结果写入 /mnt/session/outputs/').slice(0, 56).replace(/"/g, '\\"') + '…';
+
+    if (lang === 'python') {
+      return `import os, time, requests
+
+BASE = "https://agent.qiniuapi.com"
+HEADERS = {"x-api-key": os.environ["AGENTAPI_API_KEY"]}
+
+# 1. 上传业务输入文件，获取 file_id
+with open("${inFile}", "rb") as f:
+    up = requests.post(f"{BASE}/v1/files", headers=HEADERS, files={"file": f}).json()
+
+# 2. 绑定刚建好的真实智能体与环境创建会话，并发送任务指令
+ses = requests.post(f"{BASE}/v1/sessions", headers=HEADERS, json={
+    "agent": {"type": "agent", "id": "agt_9f82c1e0", "version": 1},
+    "environment_id": "env_cloud_01",
+    "resources": [{"type": "file", "file_id": up["id"]}],
+}).json()
+requests.post(f"{BASE}/v1/sessions/{ses['id']}/events", headers=HEADERS, json={
+    "events": [{"type": "user.message", "content": [{"type": "text", "text": "${promptShort}"}]}]
+})
+
+# 3. 任务进入 idle 后，拉取 /mnt/session/outputs/ 产出的结果文件
+files = requests.get(f"{BASE}/v1/files", headers=HEADERS, params={"scope_id": ses["id"]}).json()["data"]
+out_id = files[0]["id"]
+open("${outFile}", "wb").write(requests.get(f"{BASE}/v1/files/{out_id}/content", headers=HEADERS).content)`;
+    }
+
+    if (lang === 'ts') {
+      return `const BASE = "https://agent.qiniuapi.com";
+const headers = { "x-api-key": process.env.AGENTAPI_API_KEY! };
+
+// 1. 上传业务文件 (/v1/files)
+const form = new FormData();
+form.append("file", new Blob([await Bun.file("${inFile}").arrayBuffer()]), "${inFile}");
+const fileObj = await fetch(\`\${BASE}/v1/files\`, { method: "POST", headers, body: form }).then(r => r.json());
+
+// 2. 复用刚试跑通的智能体与云沙箱创建会话并发消息 (/v1/sessions)
+const session = await fetch(\`\${BASE}/v1/sessions\`, {
+  method: "POST",
+  headers: { ...headers, "content-type": "application/json" },
+  body: JSON.stringify({
+    agent: { type: "agent", id: "agt_9f82c1e0", version: 1 },
+    environment_id: "env_cloud_01",
+    resources: [{ type: "file", file_id: fileObj.id }],
+  }),
+}).then(r => r.json());
+
+await fetch(\`\${BASE}/v1/sessions/\${session.id}/events\`, {
+  method: "POST",
+  headers: { ...headers, "content-type": "application/json" },
+  body: JSON.stringify({
+    events: [{ type: "user.message", content: [{ type: "text", text: "${promptShort}" }] }],
+  }),
+});
+
+// 3. 轮询会话完成后下载结果文件 (/v1/files?scope_id=...)
+const { data } = await fetch(\`\${BASE}/v1/files?scope_id=\${session.id}\`, { headers }).then(r => r.json());
+const buf = await fetch(\`\${BASE}/v1/files/\${data[0].id}/content\`, { headers }).then(r => r.arrayBuffer());`;
+    }
+
+    return `# 1. 上传业务输入文件，拿到 file_id
+FILE_ID=$(curl -sS -X POST "https://agent.qiniuapi.com/v1/files" \\
+  -H "x-api-key: $AGENTAPI_API_KEY" \\
+  -F "file=@./${inFile}" | jq -r '.id')
+
+# 2. 绑定真实 agent_id 与 environment_id 创建会话并发送任务
+SESSION_ID=$(curl -sS -X POST "https://agent.qiniuapi.com/v1/sessions" \\
+  -H "x-api-key: $AGENTAPI_API_KEY" -H "content-type: application/json" \\
+  -d "{\\"agent\\":{\\"type\\":\\"agent\\",\\"id\\":\\"agt_9f82c1e0\\",\\"version\\":1},\\"environment_id\\":\\"env_cloud_01\\",\\"resources\\":[{\\"type\\":\\"file\\",\\"file_id\\":\\"$FILE_ID\\"}]}" | jq -r '.id')
+
+curl -sS -X POST "https://agent.qiniuapi.com/v1/sessions/$SESSION_ID/events" \\
+  -H "x-api-key: $AGENTAPI_API_KEY" -H "content-type: application/json" \\
+  -d '{"events":[{"type":"user.message","content":[{"type":"text","text":"${promptShort}"}]}]}'
+
+# 3. 会话完成后，列出并下载沙箱 /mnt/session/outputs/ 产出的文件
+OUT_ID=$(curl -sS "https://agent.qiniuapi.com/v1/files?scope_id=$SESSION_ID" \\
+  -H "x-api-key: $AGENTAPI_API_KEY" | jq -r '.data[0].id')
+curl -sSL "https://agent.qiniuapi.com/v1/files/$OUT_ID/content" \\
+  -H "x-api-key: $AGENTAPI_API_KEY" -o "./${outFile}"`;
+  }
+
+  function switchApiLang(lang) {
+    state.apiLang = lang;
+    renderApiModalBody();
+  }
+
+  function renderApiModalBody() {
+    const skillCmd = `npx skills add qiniu/skills --skill managed-agents\n# 然后在 Claude Code / Cursor 里直接说：\n# “把线上智能体 agt_9f82c1e0 和环境 env_cloud_01 接进当前项目，跑完自动下载产物文件”`;
+    const apiCode = buildApiSnippet(state.apiLang);
     document.getElementById('modal-body').innerHTML = `
-      <p style="margin:0 0 10px;color:#475563">自动携带当前智能体 <code>${state.agentName || 'PPT 汇报生成助手'} (agt_9f82c1e0)</code>、环境 <code>env_cloud_01</code> 与刚才试跑成功的任务提示词跳转至定时任务创建页：</p>
-      <div class="f-group" style="margin-bottom:10px">
-        <label class="f-label">定时周期（Cron）</label>
-        <input class="f-input" value="每天 09:00（0 9 * * * · Asia/Shanghai）" readonly />
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 11px;margin-bottom:10px;color:#1e3a8a;font-size:12.2px">
+        💡 <b>从 80% 复刻样板到自有商业产品：</b>当前模板已搭好 80% 核心底座（${state.tpl.replicaOf || '行业标准工作流'}），你只需把技能包内的示例规则换成自家 20% 行业私有规则，复制下方真实 <code>/v1</code> 代码即可接进自有系统上线。
       </div>
-      <button type="button" class="qn-primary-btn" onclick="closeIntegrateModal();showToast('已模拟创建每日 09:00 定时运行任务！')">确认创建定时任务</button>
+      <p style="margin:0 0 8px;color:#475563">已自动填入刚创建的真实 <code>agt_9f82c1e0 (version: 1)</code> 与 <code>env_cloud_01</code>，完整覆盖<strong>「传文件 → 跑任务 → 拉取产出文件」</strong>线上标准 <code>/v1</code> 契约：</p>
+      <div style="font-weight:600;margin-top:6px">① 一行命令装入本地 AI 编辑器（官方 Skill 联动）</div>
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" onclick="copyPlainText(document.getElementById('modal-skill-pre').textContent)">复制命令</button>
+        <pre class="code-pre" id="modal-skill-pre">${skillCmd}</pre>
+      </div>
+      <div class="code-head-bar">
+        <span style="font-weight:600">② 业务后台完整闭环调用（传文件 → 发消息 → 下载结果）</span>
+        <div class="lang-tabs">
+          <button type="button" class="lang-tab ${state.apiLang === 'curl' ? 'active' : ''}" onclick="switchApiLang('curl')">cURL</button>
+          <button type="button" class="lang-tab ${state.apiLang === 'python' ? 'active' : ''}" onclick="switchApiLang('python')">Python</button>
+          <button type="button" class="lang-tab ${state.apiLang === 'ts' ? 'active' : ''}" onclick="switchApiLang('ts')">TypeScript</button>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <button type="button" class="copy-btn" onclick="copyPlainText(document.getElementById('modal-api-pre').textContent)">复制代码</button>
+        <pre class="code-pre" id="modal-api-pre" style="max-height:260px">${apiCode.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+      </div>
     `;
+  }
+
+  function openApiModal() {
+    document.getElementById('modal-title').textContent = '带真实资源 ID 的 /v1 闭环代码与本地 Skill 接入';
+    renderApiModalBody();
     document.getElementById('integrate-modal').classList.add('open');
   }
 
